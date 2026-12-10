@@ -1,0 +1,28 @@
+repositories:
+  video: Swar-i-K/amazon-video-agent
+  research: Swar-i-K/amazon-research-agent
+  keyword: Swar-i-K/amazon-keyword-agent
+  seo: Swar-i-K/amazon-seo-agent
+
+defaults:
+  sources: both
+  approval_profile: review_all
+  video_mode: render
+  video_voice: edge_female
+  video_template: best
+  video_length: auto
+
+stages:
+  niche_discovery: review
+  product_research: review
+  keyword_research: review
+  facts_yaml: review
+  assets_scenes: review
+  script: review
+  render: review
+  seo: skip
+
+search:
+  brave_endpoint: https://api.search.brave.com/res/v1/web/search
+  max_results: 8
+  timeout_seconds: 20
