@@ -1,0 +1,104 @@
+name: Affiliate Pipeline
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: Research mode, type: choice, options: [niche_discovery, provided_niche], default: provided_niche}
+      niche: {description: Niche or buying question, required: false, type: string}
+      sources: {description: Product sources, type: choice, options: [amazon, aliexpress, both], default: both}
+      approval_profile: {description: Approval profile, type: choice, options: [review_all, automatic, custom], default: review_all}
+      video_project: {description: Existing video-agent project folder name, required: false, type: string}
+      run_seo: {description: Run optional SEO article branch, type: boolean, default: false}
+      stage: {description: Internal resume stage, required: false, type: string, default: start}
+permissions: {contents: write, actions: write}
+concurrency: {group: affiliate-pipeline, cancel-in-progress: false}
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      # The engine repos may be private: GITHUB_TOKEN cannot read other repositories,
+      # so GH_PAT must also have Contents: read on them (falls back to GITHUB_TOKEN if unset).
+      - uses: actions/checkout@v4
+        with: {repository: Swar-i-K/amazon-research-agent, path: engines/research, token: '${{ secrets.GH_PAT || github.token }}'}
+      - uses: actions/checkout@v4
+        with: {repository: Swar-i-K/amazon-keyword-agent, path: engines/keyword, token: '${{ secrets.GH_PAT || github.token }}'}
+      - uses: actions/checkout@v4
+        with: {repository: Swar-i-K/amazon-seo-agent, path: engines/seo, token: '${{ secrets.GH_PAT || github.token }}'}
+      - uses: actions/checkout@v4
+        with: {repository: Swar-i-K/amazon-video-agent, path: engines/video, lfs: false, token: '${{ secrets.GH_PAT || github.token }}'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: 'pip'}
+      - name: Install system tools and central dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core git-lfs
+          pip install -r requirements.txt
+      - name: Install each existing agent's dependencies
+        run: |
+          for d in engines/research engines/keyword engines/seo engines/video; do
+            if [ -f "$d/requirements.txt" ]; then pip install -r "$d/requirements.txt"; fi
+          done
+      - name: Run current stage
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          # Inputs go through env vars (never interpolated into the shell script) to avoid injection.
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_NICHE: ${{ inputs.niche }}
+          INPUT_SOURCES: ${{ inputs.sources }}
+          INPUT_PROFILE: ${{ inputs.approval_profile }}
+          INPUT_VIDEO_PROJECT: ${{ inputs.video_project }}
+          INPUT_RUN_SEO: ${{ inputs.run_seo }}
+          INPUT_STAGE: ${{ inputs.stage }}
+        run: |
+          args=(--mode="$INPUT_MODE" --niche="$INPUT_NICHE" --sources="$INPUT_SOURCES"
+                --approval-profile="$INPUT_PROFILE" --video-project="$INPUT_VIDEO_PROJECT"
+                --stage="$INPUT_STAGE")
+          if [ "$INPUT_RUN_SEO" = "true" ]; then args+=(--run-seo); fi
+          python -m app.pipeline "${args[@]}"
+      - name: Persist pipeline state and generated files
+        if: always()
+        run: |
+          git config user.name "affiliate-control-center"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f state/pipeline.json 2>/dev/null || true
+          git add projects 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nothing to persist"; exit 0; fi
+          git commit -m "Save pipeline state and outputs"
+          ok=0
+          for i in 1 2 3 4; do
+            if git pull --rebase --autostash -X theirs origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then ok=1; break; fi
+            sleep $((i*5))
+          done
+          [ "$ok" = "1" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: affiliate-pipeline-${{ github.run_number }}
+          path: |
+            output/
+            engines/research/output/
+            engines/keyword/output/
+            engines/video/projects/*/out/
+            engines/video/projects/*/facts.yaml
+            engines/video/projects/*/script.md
+            engines/video/projects/*/scenes.md
+            projects/
+          retention-days: 3
+          if-no-files-found: ignore
