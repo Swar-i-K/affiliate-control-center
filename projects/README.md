@@ -1,0 +1,1 @@
+Put approved video project folders here if you choose to keep a working copy in the central repository. The orchestrator currently checks out the upstream video repository into engines/video; its source project folder must be populated there or synchronized by the operator before script/render. Do not commit copyrighted marketplace images unless you have rights to use them.
