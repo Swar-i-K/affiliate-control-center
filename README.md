@@ -41,6 +41,9 @@ The first release sends available research reports, `facts.yaml`, `scenes.md`, a
 - `run_seo`: optional article branch
 - `video_project`: project folder name in the video agent
 
+## Generate a video from a prepared project
+Use **Actions → Generate Video from Project** after the separate TinyFish-enabled ChatGPT account has committed a project. It supports a single-product review from `projects/<ASIN>/facts.yaml`, or a ranked list from `projects/<PROJECT_ID>/list.yaml` plus one `facts.yaml` and rights-cleared `assets/` folder per product. Ranked lists support 3–10 products, including 5, 7, and 10. See [SCRAPER_HANDOFF.md](SCRAPER_HANDOFF.md) for the exact file structure, research rules, and handoff prompt guidance. The workflow defaults to the configured Inworld female voice; paid TTS providers are not silently selected as fallbacks.
+
 ## What is and isn't automatic
 - Amazon Research Agent: its current `main.py` pipeline is invoked using its current config and workflow environment variables. Its README warns Amazon cloud scraping can be blocked. The pipeline must not be treated as guaranteed.
 - Keyword Agent: invokes its current `main.py`.
