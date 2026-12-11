@@ -104,9 +104,6 @@ jobs:
                   if not product_src.is_dir() or not (product_src / "facts.yaml").is_file():
                       raise SystemExit(f"Missing projects/{asin}/facts.yaml for list/compare item.")
                   shutil.copytree(product_src, dst_root / asin, dirs_exist_ok=True)
-          include = [f"projects/{project}/**"] + [f"projects/{asin}/**" for asin in ids]
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-              f.write("LFS_INCLUDE=" + ",".join(include) + "\n")
           print(f"Prepared project {project}; linked products: {len(ids)}")
           PY
 
