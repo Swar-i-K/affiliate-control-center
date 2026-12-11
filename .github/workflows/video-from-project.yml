@@ -17,7 +17,7 @@ on:
         description: Narration voice
         required: true
         type: choice
-        options: [inworld_female, inworld_male, edge_female, edge_female_2, edge_male, edge_male_2, eleven_female, eleven_female_2, eleven_male, eleven_male_2, openai_female, openai_male, openrouter_voxtral]
+        options: [inworld_female, inworld_male, edge_female, edge_female_2, edge_male, edge_male_2, eleven_female, eleven_female_2, eleven_male, eleven_male_2, openai_female, openai_male]
         default: inworld_female
       template:
         description: Visual template
@@ -109,15 +109,6 @@ jobs:
               f.write("LFS_INCLUDE=" + ",".join(include) + "\n")
           print(f"Prepared project {project}; linked products: {len(ids)}")
           PY
-
-      - name: Download only this project's LFS media
-        working-directory: engines/video
-        env:
-          LFS_INCLUDE: ${{ env.LFS_INCLUDE }}
-        run: |
-          if [ -n "$LFS_INCLUDE" ]; then
-            git lfs pull --include="$LFS_INCLUDE"
-          fi
 
       - name: Generate video
         working-directory: engines/video
