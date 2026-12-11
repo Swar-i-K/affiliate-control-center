@@ -1,0 +1,164 @@
+name: Generate Video from Project
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project folder under projects/ (single review or list project)
+        required: true
+        type: string
+      mode:
+        description: Generate script, render an existing script, or do both
+        required: true
+        type: choice
+        options: [all, script, render]
+        default: all
+      voice:
+        description: Narration voice
+        required: true
+        type: choice
+        options: [inworld_female, inworld_male, edge_female, edge_female_2, edge_male, edge_male_2, eleven_female, eleven_female_2, eleven_male, eleven_male_2, openai_female, openai_male, openrouter_voxtral]
+        default: inworld_female
+      template:
+        description: Visual template
+        required: true
+        type: choice
+        options: [one, two, three, four, best]
+        default: best
+      length:
+        description: Video length preset
+        required: true
+        type: choice
+        options: [auto, short]
+        default: auto
+
+permissions:
+  contents: read
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Check out control center
+        uses: actions/checkout@v4
+
+      - name: Validate project name
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          if [[ ! "$PROJECT" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$ ]]; then
+            echo "::error::Project must be 3-40 letters, digits, underscores or hyphens."
+            exit 1
+          fi
+          if [ ! -d "projects/$PROJECT" ]; then
+            echo "::error::projects/$PROJECT does not exist in affiliate-control-center."
+            exit 1
+          fi
+          if [ ! -f "projects/$PROJECT/facts.yaml" ] && [ ! -f "projects/$PROJECT/list.yaml" ] && [ ! -f "projects/$PROJECT/compare.yaml" ]; then
+            echo "::error::Project needs facts.yaml (single review) or list.yaml/compare.yaml (multi-product video)."
+            exit 1
+          fi
+
+      - name: Check out video agent
+        uses: actions/checkout@v4
+        with:
+          repository: Swar-i-K/amazon-video-agent
+          path: engines/video
+          token: ${{ secrets.GH_PAT || github.token }}
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install video dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core git-lfs
+          pip install -r engines/video/requirements.txt
+          git -C engines/video lfs install
+
+      - name: Copy project and linked product folders
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          python - <<'PY'
+          import os, shutil, yaml
+          from pathlib import Path
+          project = os.environ["PROJECT"]
+          src = Path("projects") / project
+          dst_root = Path("engines/video/projects")
+          dst_root.mkdir(parents=True, exist_ok=True)
+          shutil.copytree(src, dst_root / project, dirs_exist_ok=True)
+          cfg_file = next((src / n for n in ("list.yaml", "compare.yaml") if (src / n).is_file()), None)
+          ids = []
+          if cfg_file:
+              data = yaml.safe_load(cfg_file.read_text(encoding="utf-8")) or {}
+              for item in data.get("products", []):
+                  asin = str(item.get("id") or item.get("asin") or "") if isinstance(item, dict) else str(item)
+                  if not asin or not asin.replace("-", "").replace("_", "").isalnum():
+                      raise SystemExit(f"Invalid product folder id in {cfg_file}: {asin!r}")
+                  ids.append(asin)
+                  product_src = Path("projects") / asin
+                  if not product_src.is_dir() or not (product_src / "facts.yaml").is_file():
+                      raise SystemExit(f"Missing projects/{asin}/facts.yaml for list/compare item.")
+                  shutil.copytree(product_src, dst_root / asin, dirs_exist_ok=True)
+          include = [f"projects/{project}/**"] + [f"projects/{asin}/**" for asin in ids]
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+              f.write("LFS_INCLUDE=" + ",".join(include) + "\n")
+          print(f"Prepared project {project}; linked products: {len(ids)}")
+          PY
+
+      - name: Download only this project's LFS media
+        working-directory: engines/video
+        env:
+          LFS_INCLUDE: ${{ env.LFS_INCLUDE }}
+        run: |
+          if [ -n "$LFS_INCLUDE" ]; then
+            git lfs pull --include="$LFS_INCLUDE"
+          fi
+
+      - name: Generate video
+        working-directory: engines/video
+        env:
+          PROJECT: ${{ inputs.project }}
+          MODE: ${{ inputs.mode }}
+          VOICE: ${{ inputs.voice }}
+          TEMPLATE: ${{ inputs.template }}
+          LENGTH: ${{ inputs.length }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+        run: |
+          if [ "$MODE" = "all" ]; then
+            python -m adagent all "$PROJECT" --voice "$VOICE" --template "$TEMPLATE" --length "$LENGTH" --force
+          elif [ "$MODE" = "script" ]; then
+            python -m adagent script "$PROJECT" --length "$LENGTH" --force
+          else
+            python -m adagent render "$PROJECT" --voice "$VOICE" --template "$TEMPLATE" --length "$LENGTH"
+          fi
+
+      - name: Upload video and project outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.project }}-video-${{ github.run_number }}
+          path: |
+            engines/video/projects/*/out/
+            engines/video/projects/*/script.md
+            engines/video/projects/*/scenes.md
+            engines/video/projects/*/facts.yaml
+            engines/video/projects/*/list.yaml
+            engines/video/projects/*/compare.yaml
+          retention-days: 7
+          if-no-files-found: ignore
