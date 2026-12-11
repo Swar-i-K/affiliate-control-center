@@ -8,7 +8,7 @@ defaults:
   sources: both
   approval_profile: review_all
   video_mode: render
-  video_voice: edge_female
+  video_voice: inworld_female
   video_template: best
   video_length: auto
 
