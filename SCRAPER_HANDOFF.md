@@ -112,3 +112,8 @@ sources:
 5. Choose the voice and visual template, then run the workflow. The MP4, thumbnail, script, and review outputs are saved as a GitHub Actions artifact.
 
 The scraper account only prepares the project files. GitHub Actions uses the secrets already stored in this repository; never paste those secrets into the scraper prompt or commit them to files.
+
+
+## Automatic image downloads
+
+Include image URLs in each product's `facts.yaml` under `image_urls`, or in the corresponding product entry in `list.yaml`. The workflow downloads, validates, normalizes and deduplicates them into `projects/<ASIN>/assets/` before rendering. See [IMAGE_ASSETS.md](IMAGE_ASSETS.md) for the supported configuration and safeguards. Only submit media URLs that Summer Section owns or is authorized to reuse.
