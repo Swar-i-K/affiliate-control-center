@@ -47,7 +47,7 @@ jobs:
 
       - name: Validate project name
         env:
-          PROJECT: \${{ inputs.project }}
+          PROJECT: ${{ inputs.project }}
         run: |
           if [[ ! "$PROJECT" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$ ]]; then
             echo "::error::Project must be 3-40 letters, digits, underscores or hyphens."
@@ -73,7 +73,7 @@ jobs:
 
       - name: Download, validate and deduplicate product images
         env:
-          PROJECT: \${{ inputs.project }}
+          PROJECT: ${{ inputs.project }}
         run: python -m app.image_downloader --project "$PROJECT"
 
       - name: Check out video agent
@@ -81,7 +81,7 @@ jobs:
         with:
           repository: Swar-i-K/amazon-video-agent
           path: engines/video
-          token: \${{ secrets.GH_PAT || github.token }}
+          token: ${{ secrets.GH_PAT || github.token }}
           lfs: false
 
       - name: Install video dependencies
@@ -93,7 +93,7 @@ jobs:
 
       - name: Copy project and linked product folders
         env:
-          PROJECT: \${{ inputs.project }}
+          PROJECT: ${{ inputs.project }}
         run: |
           python - <<'PY'
           import os, shutil, yaml
@@ -122,23 +122,23 @@ jobs:
       - name: Generate video
         working-directory: engines/video
         env:
-          PROJECT: \${{ inputs.project }}
-          MODE: \${{ inputs.mode }}
-          VOICE: \${{ inputs.voice }}
-          TEMPLATE: \${{ inputs.template }}
-          LENGTH: \${{ inputs.length }}
-          GROQ_API_KEY: \${{ secrets.GROQ_API_KEY }}
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
-          INWORLD_API_KEY: \${{ secrets.INWORLD_API_KEY }}
-          ELEVENLABS_API_KEY: \${{ secrets.ELEVENLABS_API_KEY }}
-          OPENROUTER_API_KEY: \${{ secrets.OPENROUTER_API_KEY }}
-          MISTRAL_API_KEY: \${{ secrets.MISTRAL_API_KEY }}
-          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          NVIDIA_API_KEY: \${{ secrets.NVIDIA_API_KEY }}
-          ZAI_API_KEY: \${{ secrets.ZAI_API_KEY }}
-          SAMBANOVA_API_KEY: \${{ secrets.SAMBANOVA_API_KEY }}
+          PROJECT: ${{ inputs.project }}
+          MODE: ${{ inputs.mode }}
+          VOICE: ${{ inputs.voice }}
+          TEMPLATE: ${{ inputs.template }}
+          LENGTH: ${{ inputs.length }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
         run: |
           if [ "$MODE" = "all" ]; then
             python -m adagent all "$PROJECT" --voice "$VOICE" --template "$TEMPLATE" --length "$LENGTH" --force
@@ -152,7 +152,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: \${{ inputs.project }}-video-\${{ github.run_number }}
+          name: ${{ inputs.project }}-video-${{ github.run_number }}
           path: |
             engines/video/projects/*/out/
             engines/video/projects/*/script.md
@@ -160,6 +160,6 @@ jobs:
             engines/video/projects/*/facts.yaml
             engines/video/projects/*/list.yaml
             engines/video/projects/*/compare.yaml
-            projects/\${{ inputs.project }}/image-download-report.json
+            projects/${{ inputs.project }}/image-download-report.json
           retention-days: 7
           if-no-files-found: ignore
