@@ -1,6 +1,6 @@
 # Automatic product image downloader
 
-The Generate Video from Project workflow downloads image URLs before handing a project to amazon-video-agent.
+The Generate Video from Project workflow downloads image URLs before handing a project to amazon-video-agent, then commits newly downloaded assets and the report back into the repository.
 
 ## Configuration
 
@@ -29,7 +29,7 @@ For list/comparison projects, URLs can be placed in each product's facts.yaml, d
 - Enforces a 20 MB download limit and 160 px minimum dimensions.
 - Verifies the actual image format and decodability; normalizes accepted images to JPEG.
 - Deduplicates exact copies and near-identical images within each ASIN folder, including against existing image assets.
-- Saves as projects/<ASIN>/assets/product-image-NN.jpg; existing files are not overwritten.
+- Saves as projects/<ASIN>/assets/product-image-NN.jpg; existing files are not overwritten. Newly downloaded files are committed back to the selected Git branch by the workflow.
 - Writes image-download-report.json into the selected list/review project with saved, duplicate and rejected URLs.
 - Invalid URLs are reported, not silently accepted.
 
