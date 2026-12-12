@@ -1,0 +1,75 @@
+{
+  "project": "5-Candle-Warmer-Lamps",
+  "products": [
+    {
+      "asin": "B0GJS2MBLV",
+      "saved": [
+        {
+          "file": "projects/B0GJS2MBLV/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/51hFjBlQPoL._AC_SL1401_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/51hFjBlQPoL._AC_SL1401_.jpg",
+          "sha256": "b05e9c0a4dcfa44f64e5e6efcec65dd2b3117f22b19daacde4eed4027d2114c7",
+          "width": 1123
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0CDRDK6MR",
+      "saved": [
+        {
+          "file": "projects/B0CDRDK6MR/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71LzEv5VgeL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71LzEv5VgeL._AC_SL1500_.jpg",
+          "sha256": "d96da88139b33c5b309e984fccabf51a368066d96b66c1bc96549416045343d2",
+          "width": 1500
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0D9QDKM59",
+      "saved": [
+        {
+          "file": "projects/B0D9QDKM59/assets/product-image-01.jpg",
+          "source_url": "https://smartsnap08.store/cdn/shop/files/614LaI1o2GL._AC_SX679.jpg?v=1783671519&width=1946",
+          "final_url": "https://smartsnap08.store/cdn/shop/files/614LaI1o2GL._AC_SX679.jpg?v=1783671519&width=1946",
+          "sha256": "c9b9d36ca317cb4e2dce72386cb6493fff79a56946f3566631463206cf2fd7b5",
+          "width": 679
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0FD9DZLGL",
+      "saved": [
+        {
+          "file": "projects/B0FD9DZLGL/assets/product-image-01.jpg",
+          "source_url": "https://underyours.com/cdn/shop/files/61oc2hLdwHL.jpg?v=1790919366&width=1214",
+          "final_url": "https://underyours.com/cdn/shop/files/61oc2hLdwHL.jpg?v=1790919366&width=1214",
+          "sha256": "3b4019720cababc7115b43b479748601ce66163e1b773137ea683b3a4344fa58",
+          "width": 1214
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0DT9QTQ4S",
+      "saved": [
+        {
+          "file": "projects/B0DT9QTQ4S/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71CWAp0NCzL._AC_SL1200_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71CWAp0NCzL._AC_SL1200_.jpg",
+          "sha256": "ad0e48208081e87715c7f36b71ff83edb95cd776c9f1df8663a3227b5e1be92f",
+          "width": 1200
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    }
+  ]
+}
