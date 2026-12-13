@@ -117,9 +117,11 @@ def make_package(context: dict,transcript: str,source_description: str="") -> di
         tag=str(raw).strip().lstrip("#")
         if tag and tag.lower() not in {x.lower() for x in tags}: tags.append(tag)
     safe=[]
+    def tag_cost(items):
+        return sum(len(x)+(2 if " " in x else 0) for x in items)+max(0,len(items)-1)
     for tag in tags:
-        if len(", ".join(safe+[tag]))<=490: safe.append(tag)
-    generated["tags"]=safe; generated["tag_characters"]=len(", ".join(safe))
+        if tag_cost(safe+[tag])<=490: safe.append(tag)
+    generated["tags"]=safe; generated["tag_characters"]=tag_cost(safe)
     generated["titles"]=[str(x).strip()[:100] for x in generated.get("titles",[])[:3]]
     generated["existing_description_retrieved"]=bool(source_description.strip())
     generated["hashtags"]=["#"+str(x).lstrip("#") for x in generated.get("hashtags",[])[:5]]
