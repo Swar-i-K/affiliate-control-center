@@ -110,7 +110,17 @@ def fallback_package(context: dict,candidates: list[str]) -> dict:
 
 def make_package(context: dict,transcript: str,source_description: str="") -> dict:
     candidates=build_candidates(context.get("title",""),transcript,context.get("product_name",""))
-    evidence=research_queries(candidates); generated=llm_package(context,candidates,transcript) or fallback_package(context,candidates)
+    evidence=research_queries(candidates); fallback=fallback_package(context,candidates)
+    generated=llm_package(context,candidates,transcript) or fallback
+    if not isinstance(generated,dict): generated=fallback
+    for field in ("secondary_keywords","titles","tags","hashtags","thumbnail_text"):
+        if not isinstance(generated.get(field),list): generated[field]=fallback[field]
+    if not generated["titles"]: generated["titles"]=fallback["titles"]
+    while len(generated["titles"])<3: generated["titles"].append(fallback["titles"][len(generated["titles"])])
+    if not isinstance(generated.get("primary_keyword"),str) or not generated["primary_keyword"]:
+        generated["primary_keyword"]=fallback["primary_keyword"]
+    if not isinstance(generated.get("description_intro"),str) or not generated["description_intro"].strip():
+        generated["description_intro"]=fallback["description_intro"]
     generated["youtube_search_sample"]=youtube_search_sample(generated.get("primary_keyword") or candidates[0])
     tags=[]
     for raw in generated.get("tags",[]):
