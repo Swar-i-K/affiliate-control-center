@@ -163,7 +163,7 @@ def main():
     keyword = checkout_path("keyword")
     video = checkout_path("video")
     seo = checkout_path("seo")
-    env = {"GROQ_API_KEY": os.getenv("GROQ_API_KEY", "")}
+    env = {"GROQ_API_KEY": os.getenv("GROQ_API_KEY", ""), "BRAVE_SEARCH_API_KEY": os.getenv("BRAVE_SEARCH_API_KEY", ""), "YOUTUBE_API_KEY": os.getenv("YOUTUBE_API_KEY", ""), "YOUTUBE_SEO_MODEL": os.getenv("YOUTUBE_SEO_MODEL", "llama-3.3-70b-versatile")}
     niche = s.get("niche", "")
     detail = ""
     OUT.mkdir(exist_ok=True)
@@ -215,7 +215,12 @@ def main():
              "--voice", defaults.get("video_voice", "edge_female"),
              "--template", defaults.get("video_template", "best"),
              "--length", str(defaults.get("video_length", "auto"))], video, env)
-        detail = f"Render output: engines/video/projects/{p}/out/ (Actions artifact)."
+        # Run SEO after the existing video agent finishes; the upstream agent remains untouched.
+        seo_project = video / "projects" / p
+        run([sys.executable, "-m", "app.youtube_seo", "--mode", "project",
+             "--project", str(seo_project)], ROOT, env)
+        detail = (f"Render output: engines/video/projects/{p}/out/ (Actions artifact). "
+                  f"YouTube SEO package: engines/video/projects/{p}/out/youtube-seo/.")
     elif stage == "seo":
         run([sys.executable, "main.py"], seo, env)
         detail = "SEO outputs are under engines/seo/output/; provide articles/ and jobs.csv first."
