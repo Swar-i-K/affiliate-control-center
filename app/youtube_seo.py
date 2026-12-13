@@ -54,7 +54,7 @@ def extract_terms(text: str, limit: int=12) -> list[str]:
     return [w for w,_ in sorted(counts.items(),key=lambda x:(-x[1],x[0]))[:limit]]
 
 def build_candidates(title: str, transcript: str, product: str) -> list[str]:
-    base=product or title
+    base=product or re.sub(r"^(best|top)\\s+","",title,flags=re.I).split(":")[0].split("|")[0].strip()
     terms=[f"best {base}".strip(),f"{base} review".strip(),f"{base} comparison".strip(),f"which {base} should I buy".strip(),f"how to choose {base}".strip(),f"{base} buying guide".strip(),f"{base} pros and cons".strip()]
     if transcript:
         words=extract_terms(transcript,8); terms += [f"how to {x}" for x in words[:3]]+[f"best {x}" for x in words[3:6]]
@@ -102,6 +102,7 @@ def make_package(context: dict,transcript: str,source_description: str="") -> di
     for tag in tags:
         if len(", ".join(safe+[tag]))<=490: safe.append(tag)
     generated["tags"]=safe; generated["tag_characters"]=len(", ".join(safe))
+    generated["existing_description_retrieved"]=bool(source_description.strip())
     generated["hashtags"]=["#"+str(x).lstrip("#") for x in generated.get("hashtags",[])[:5]]
     generated["keyword_candidates"]=candidates; generated["research_evidence"]=evidence
     generated["metrics_note"]="No search volume or keyword-difficulty metrics are asserted. Search result presence is not search-volume evidence."
@@ -128,7 +129,7 @@ def write_outputs(out: Path,package: dict,source: str,transcript_supplied: bool)
     (out/"thumbnail_text.txt").write_text("\n".join(package.get("thumbnail_text",[]))+"\n",encoding="utf-8")
     lines=["# Summer Section YouTube SEO report","",f"- Source: {source}","- Audience: United States (English)","- Transcript supplied: "+("yes" if transcript_supplied else "no"),f"- Primary keyword: {package.get('primary_keyword','Not generated')}",f"- Tag length: {package.get('tag_characters',0)}/500 characters","","## Secondary keywords"]
     lines += [f"- {x}" for x in package.get("secondary_keywords",[])]
-    lines += ["","## Keyword evidence",package["metrics_note"]]
+    lines += ["", "- Existing/source description retrieved: " + ("yes" if package.get("existing_description_retrieved") else "no"), "## Keyword evidence", package["metrics_note"]]
     for item in package.get("research_evidence",[]):
         lines += [f"\n### {item['query']} — {item['status']}"]
         if item.get("note"): lines.append(item["note"])
