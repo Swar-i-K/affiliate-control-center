@@ -28,6 +28,8 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Run SEO unit tests
+        run: python -m unittest app.test_youtube_seo -v
       - name: Generate SEO audit and metadata suggestions
         env:
           VIDEO_URL: \${{ inputs.video_url }}
