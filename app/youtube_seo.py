@@ -102,6 +102,7 @@ def make_package(context: dict,transcript: str,source_description: str="") -> di
     for tag in tags:
         if len(", ".join(safe+[tag]))<=490: safe.append(tag)
     generated["tags"]=safe; generated["tag_characters"]=len(", ".join(safe))
+    generated["titles"]=[str(x).strip()[:100] for x in generated.get("titles",[])[:3]]
     generated["existing_description_retrieved"]=bool(source_description.strip())
     generated["hashtags"]=["#"+str(x).lstrip("#") for x in generated.get("hashtags",[])[:5]]
     generated["keyword_candidates"]=candidates; generated["research_evidence"]=evidence
