@@ -75,6 +75,23 @@ def research_queries(keywords: list[str]) -> list[dict]:
         except Exception as exc: results.append({"query":q,"status":"error","note":str(exc)})
     return results
 
+def youtube_search_sample(query: str) -> dict:
+    key=os.getenv("YOUTUBE_API_KEY")
+    if not key: return {"status":"not_checked","note":"YOUTUBE_API_KEY not configured; YouTube competitor sample unavailable."}
+    try:
+        # One US relevance search per run (100 quota units); this is a sample, not a full competition score.
+        r=requests.get(f"{YOUTUBE_API}/search",params={"part":"snippet","type":"video","q":query,"regionCode":"US","relevanceLanguage":"en","maxResults":5,"safeSearch":"moderate","key":key},timeout=20)
+        r.raise_for_status()
+        items=r.json().get("items",[])
+        return {"status":"checked","query":query,"results":[
+            {"title":x.get("snippet",{}).get("title",""),
+             "channel":x.get("snippet",{}).get("channelTitle",""),
+             "published_at":x.get("snippet",{}).get("publishedAt",""),
+             "url":"https://www.youtube.com/watch?v="+x.get("id",{}).get("videoId","")}
+            for x in items if x.get("id",{}).get("videoId")
+        ]}
+    except Exception as exc: return {"status":"error","note":str(exc)}
+
 def llm_package(context: dict,candidates: list[str],transcript: str) -> dict|None:
     key=os.getenv("GROQ_API_KEY")
     if not key: return None
@@ -94,6 +111,7 @@ def fallback_package(context: dict,candidates: list[str]) -> dict:
 def make_package(context: dict,transcript: str,source_description: str="") -> dict:
     candidates=build_candidates(context.get("title",""),transcript,context.get("product_name",""))
     evidence=research_queries(candidates); generated=llm_package(context,candidates,transcript) or fallback_package(context,candidates)
+    generated["youtube_search_sample"]=youtube_search_sample(generated.get("primary_keyword") or candidates[0])
     tags=[]
     for raw in generated.get("tags",[]):
         tag=str(raw).strip().lstrip("#")
@@ -131,6 +149,10 @@ def write_outputs(out: Path,package: dict,source: str,transcript_supplied: bool)
     lines=["# Summer Section YouTube SEO report","",f"- Source: {source}","- Audience: United States (English)","- Transcript supplied: "+("yes" if transcript_supplied else "no"),f"- Primary keyword: {package.get('primary_keyword','Not generated')}",f"- Tag length: {package.get('tag_characters',0)}/500 characters","","## Secondary keywords"]
     lines += [f"- {x}" for x in package.get("secondary_keywords",[])]
     lines += ["", "- Existing/source description retrieved: " + ("yes" if package.get("existing_description_retrieved") else "no"), "## Keyword evidence", package["metrics_note"]]
+    sample=package.get("youtube_search_sample",{})
+    lines += ["", "## YouTube search sample", f"Status: {sample.get('status','not_checked')}", sample.get("note","Top relevance-ranked results are a small sample, not a competition score.")]
+    for row in sample.get("results",[]):
+        lines.append(f"- [{row['title']}]({row['url']}) — {row['channel']} ({row['published_at']})")
     for item in package.get("research_evidence",[]):
         lines += [f"\n### {item['query']} — {item['status']}"]
         if item.get("note"): lines.append(item["note"])
