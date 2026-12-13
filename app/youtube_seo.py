@@ -157,7 +157,7 @@ def write_outputs(out: Path,package: dict,source: str,transcript_supplied: bool)
         lines += [f"\n### {item['query']} — {item['status']}"]
         if item.get("note"): lines.append(item["note"])
         for row in item.get("results",[]): lines.append(f"- [{row['title']}]({row['url']}) — {row['snippet']}")
-    lines += ["","## Review checklist","- Confirm the primary keyword matches the actual spoken content.","- Verify product names and claims against approved research / facts.yaml.","- Preserve original affiliate links and disclosure text.","- Do not invent chapter timestamps; use the video timeline.","- Existing-video mode produces suggestions only; it does not update YouTube."]
+    lines += ["","## Review checklist","- Confirm the primary keyword matches the actual spoken content.","- Verify product names and claims against approved research / facts.yaml.","- Preserve original affiliate links and disclosure text.","- Do not invent chapter timestamps; use the video timeline.","- Existing-video mode produces suggestions only; it does not update YouTube.","- If the original description was not retrieved, do not replace the live description with this suggestion; preserve its affiliate links and disclosure."]
     (out/"SEO_REPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 def main() -> None:
