@@ -54,7 +54,7 @@ def extract_terms(text: str, limit: int=12) -> list[str]:
     return [w for w,_ in sorted(counts.items(),key=lambda x:(-x[1],x[0]))[:limit]]
 
 def build_candidates(title: str, transcript: str, product: str) -> list[str]:
-    base=product or re.sub(r"^(best|top)\\s+","",title,flags=re.I).split(":")[0].split("|")[0].strip()
+    base=product or re.sub(r"^(best|top)\s+","",title,flags=re.I).split(":")[0].split("|")[0].strip()
     terms=[f"best {base}".strip(),f"{base} review".strip(),f"{base} comparison".strip(),f"which {base} should I buy".strip(),f"how to choose {base}".strip(),f"{base} buying guide".strip(),f"{base} pros and cons".strip()]
     if transcript:
         words=extract_terms(transcript,8); terms += [f"how to {x}" for x in words[:3]]+[f"best {x}" for x in words[3:6]]
