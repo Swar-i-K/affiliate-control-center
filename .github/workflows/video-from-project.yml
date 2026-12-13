@@ -163,6 +163,15 @@ jobs:
             python -m adagent render "$PROJECT" --voice "$VOICE" --template "$TEMPLATE" --length "$LENGTH"
           fi
 
+      - name: Generate Summer Section YouTube SEO package
+        env:
+          PROJECT: ${{ inputs.project }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          YOUTUBE_SEO_MODEL: llama-3.3-70b-versatile
+        run: |
+          python -m app.youtube_seo --mode project --project "engines/video/projects/$PROJECT"
+
       - name: Upload video and project outputs
         if: always()
         uses: actions/upload-artifact@v4
@@ -170,6 +179,7 @@ jobs:
           name: ${{ inputs.project }}-video-${{ github.run_number }}
           path: |
             engines/video/projects/*/out/
+            engines/video/projects/*/out/youtube-seo/
             engines/video/projects/*/script.md
             engines/video/projects/*/scenes.md
             engines/video/projects/*/facts.yaml
