@@ -64,7 +64,7 @@ The pipeline does not invent hands-on testing, product facts, sales, keyword vol
 The YouTube SEO engine is separate from the upstream video agent and does not modify that repository.
 
 - **Existing videos:** Run **Actions → Summer Section YouTube SEO**, enter a public YouTube URL, and optionally paste a transcript. It creates title options, a description suggestion, tags, hashtags, thumbnail text, keyword candidates and an evidence report. It does not publish or edit the live video.
-- **New videos:** **Generate Video from Project** automatically runs the SEO engine after the existing video-agent step and includes the SEO package in the workflow artifact.
+- **New videos:** Both **Generate Video from Project** and the main **Affiliate Pipeline** automatically run the SEO engine after the existing video-agent render step and include the SEO package in the workflow artifact.
 - **Audience:** US English-speaking product researchers and buyers. Keyword planning prioritizes buying questions, problem-solving searches, comparisons and product-specific queries.
 - **Optional secrets:** `GROQ_API_KEY` enables AI-assisted metadata drafting; `BRAVE_SEARCH_API_KEY` adds US web-search evidence; `YOUTUBE_API_KEY` enriches existing-video URL audits with public metadata and one US YouTube search-result sample (about 100 API quota units per run). Without these, deterministic fallback output is produced and missing research is labelled.
 - **No fabricated metrics:** The engine does not claim search volume or keyword difficulty unless a verified metric provider is integrated. Search result presence is not search-volume evidence.
