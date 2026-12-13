@@ -20,6 +20,7 @@ This is a **central orchestrator repository**, not a destructive merge of the fo
    - `TELEGRAM_CHAT_ID` (your numeric Telegram user/chat ID)
    - `GH_PAT` (fine-grained PAT with Actions: write and Contents: read/write on this central repo; needed for Telegram poller to dispatch a new run). If the four agent repositories are private, the same PAT also needs Contents: read on them, because the default token cannot check out other repositories.
    - `GROQ_API_KEY`
+   - Optional YouTube SEO research: `BRAVE_SEARCH_API_KEY` (US web evidence) and `YOUTUBE_API_KEY` (public video metadata, tags and statistics for URL audits; no channel OAuth required)
    - Optional model/service keys required by the video agent: `GEMINI_API_KEY`, `OPENAI_API_KEY`, `INWORLD_API_KEY`, `ELEVENLABS_API_KEY`, `OPENROUTER_API_KEY`, `MISTRAL_API_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `NVIDIA_API_KEY`, `ZAI_API_KEY`, `SAMBANOVA_API_KEY`
    - Add marketplace API secrets only when you have approved access. The AliExpress adapter is a scaffold; it does not pretend credentials or API access exist.
 4. In Settings → Actions → General, enable read/write workflow permissions.
@@ -57,3 +58,16 @@ GitHub-hosted runners are cloud compute, not unlimited free compute. Rendering c
 
 ## Safety
 The pipeline does not invent hands-on testing, product facts, sales, keyword volume, or asset rights. Unverified fields are explicitly marked. Respect marketplace API terms, website terms, robots rules, rate limits, and affiliate program policies. Never bypass CAPTCHA, paywalls, or access controls.
+
+## Summer Section YouTube SEO
+
+The YouTube SEO engine is separate from the upstream video agent and does not modify that repository.
+
+- **Existing videos:** Run **Actions → Summer Section YouTube SEO**, enter a public YouTube URL, and optionally paste a transcript. It creates title options, a description suggestion, tags, hashtags, thumbnail text, keyword candidates and an evidence report. It does not publish or edit the live video.
+- **New videos:** **Generate Video from Project** automatically runs the SEO engine after the existing video-agent step and includes the SEO package in the workflow artifact.
+- **Audience:** US English-speaking product researchers and buyers. Keyword planning prioritizes buying questions, problem-solving searches, comparisons and product-specific queries.
+- **Optional secrets:** `GROQ_API_KEY` enables AI-assisted metadata drafting; `BRAVE_SEARCH_API_KEY` adds US web-search evidence; `YOUTUBE_API_KEY` enriches existing-video URL audits with public metadata. Without these, deterministic fallback output is produced and missing research is labelled.
+- **No fabricated metrics:** The engine does not claim search volume or keyword difficulty unless a verified metric provider is integrated. Search result presence is not search-volume evidence.
+- **Disclosure and links:** Existing description text and affiliate links are retained; the original first disclosure line remains first. Review all suggestions before publishing.
+
+Outputs include `SEO_REPORT.md`, `seo_package.json`, `title_options.txt`, `description_suggestion.txt`, `tags.txt`, `hashtags.txt` and `thumbnail_text.txt`.
