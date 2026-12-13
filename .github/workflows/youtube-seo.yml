@@ -1,0 +1,46 @@
+name: Summer Section YouTube SEO
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: Public YouTube video URL to audit and optimize
+        required: true
+        type: string
+      transcript:
+        description: Optional transcript text (paste if available; no automatic transcript scraping)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  youtube-seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out control center
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate SEO audit and metadata suggestions
+        env:
+          VIDEO_URL: \${{ inputs.video_url }}
+          TRANSCRIPT: \${{ inputs.transcript }}
+          YOUTUBE_API_KEY: \${{ secrets.YOUTUBE_API_KEY }}
+          BRAVE_SEARCH_API_KEY: \${{ secrets.BRAVE_SEARCH_API_KEY }}
+          GROQ_API_KEY: \${{ secrets.GROQ_API_KEY }}
+          YOUTUBE_SEO_MODEL: llama-3.3-70b-versatile
+        run: |
+          python -m app.youtube_seo --mode existing --url "$VIDEO_URL" --transcript "$TRANSCRIPT"
+      - name: Upload SEO package
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-seo-\${{ github.run_number }}
+          path: output/youtube-seo-*/
+          retention-days: 14
