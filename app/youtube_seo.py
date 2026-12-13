@@ -105,7 +105,17 @@ def make_package(context: dict,transcript: str,source_description: str="") -> di
     generated["hashtags"]=["#"+str(x).lstrip("#") for x in generated.get("hashtags",[])[:5]]
     generated["keyword_candidates"]=candidates; generated["research_evidence"]=evidence
     generated["metrics_note"]="No search volume or keyword-difficulty metrics are asserted. Search result presence is not search-volume evidence."
-    generated["description"]=(generated.get("description_intro","").strip()+"\n\n"+source_description.strip()).strip()
+    intro=generated.get("description_intro","").strip()
+    original=source_description.strip()
+    if original:
+        # Keep the original first line (often the affiliate disclosure) first.
+        lines=original.splitlines()
+        if len(lines)>1:
+            generated["description"]="\n".join([lines[0],"",intro,""]+lines[1:]).strip()
+        else:
+            generated["description"]="\n\n".join([original,intro]).strip()
+    else:
+        generated["description"]=intro
     return generated
 
 def write_outputs(out: Path,package: dict,source: str,transcript_supplied: bool) -> None:
@@ -140,7 +150,7 @@ def main() -> None:
         if not a.project: p.error("--project is required in project mode")
         project=Path(a.project); loaded=load_project(project); script=loaded["script"]
         context={"title":"","product_name":loaded["product_name"],"facts":loaded["facts"],"script":script[:18000]}
-        match=re.search(r"(?im)^(?:#\\s*)?(?:title|video title)\\s*:\\s*(.+)$",script)
+        match=re.search(r"(?im)^(?:#\s*)?(?:title|video title)\s*:\s*(.+)$",script)
         if match: context["title"]=match.group(1).strip()
         context["title"]=context["title"] or context["product_name"] or "Summer Section Product Review"
         source_description=loaded["description"]; transcript=transcript or script; source=str(project)
