@@ -136,12 +136,11 @@ def make_package(context: dict,transcript: str,source_description: str="") -> di
     generated["existing_description_retrieved"]=bool(source_description.strip())
     generated["hashtags"]=["#"+str(x).lstrip("#") for x in generated.get("hashtags",[])[:5]]
     generated["keyword_candidates"]=candidates; generated["research_evidence"]=evidence
-    lower=[x.lower() for x in candidates]
     generated["keyword_groups"]={
         "buying_questions":[q for q in candidates if any(k in q.lower() for k in ("best ","which ","should i buy","buying guide","pros and cons"))],
         "problem_solving":[q for q in candidates if any(k in q.lower() for k in ("how to","how do","how can","stop ","fix ","without "))],
         "comparisons":[q for q in candidates if "comparison" in q.lower() or " vs " in q.lower()],
-        "product_specific":[q for q in candidates if "review" in q.lower() or context.get("product_name","").lower() in q.lower()]
+        "product_specific":[q for q in candidates if "review" in q.lower() or (context.get("product_name") and context["product_name"].lower() in q.lower())]
     }
     generated["metrics_note"]="No search volume or keyword-difficulty metrics are asserted. Search result presence is not search-volume evidence."
     intro=generated.get("description_intro","").strip()
