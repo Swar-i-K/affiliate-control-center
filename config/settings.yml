@@ -21,6 +21,7 @@ stages:
   script: review
   render: review
   seo: skip
+  youtube_seo: review
 
 search:
   brave_endpoint: https://api.search.brave.com/res/v1/web/search
