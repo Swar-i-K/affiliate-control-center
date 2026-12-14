@@ -182,13 +182,12 @@ jobs:
         with:
           name: ${{ inputs.project }}-video-${{ github.run_number }}
           path: |
-            engines/video/projects/*/out/
-            engines/video/projects/*/out/youtube-seo/
-            engines/video/projects/*/script.md
-            engines/video/projects/*/scenes.md
-            engines/video/projects/*/facts.yaml
-            engines/video/projects/*/list.yaml
-            engines/video/projects/*/compare.yaml
+            engines/video/projects/${{ inputs.project }}/out/
+            engines/video/projects/${{ inputs.project }}/script.md
+            engines/video/projects/${{ inputs.project }}/scenes.md
+            engines/video/projects/${{ inputs.project }}/facts.yaml
+            engines/video/projects/${{ inputs.project }}/list.yaml
+            engines/video/projects/${{ inputs.project }}/compare.yaml
             projects/${{ inputs.project }}/image-download-report.json
           retention-days: 7
           if-no-files-found: ignore
