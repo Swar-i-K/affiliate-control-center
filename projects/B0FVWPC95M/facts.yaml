@@ -1,0 +1,43 @@
+asin: B0FVWPC95M
+product_name: "Kepwam Heated Coffee Mug Rechargeable T1, 16 oz"
+brand: "Kepwam"
+short_name: "Kepwam T1"
+category: "Self-heating coffee mugs"
+audience: "Coffee drinkers who want both app-based temperature precision and manual controls."
+affiliate_url: "https://www.amazon.com/Kepwam-Self-Heating-T1-16oz-Rechargeable-Enthusiasts/dp/B0FVWPC95M/ref=pd_sbs_d_sccl_1_4/137-8636412-2322962?pd_rd_w=R3IA0&content-id=amzn1.sym.0cb10f30-7cd4-4985-9826-58b2c1174c19&pf_rd_p=0cb10f30-7cd4-4985-9826-58b2c1174c19&pf_rd_r=A74TXSMJQ36DAKJDH447&pd_rd_wg=WRLbS&pd_rd_r=105bc3ab-7757-4d5f-9afa-4f5f9e52f76f&pd_rd_i=B0FVWPC95M&th=1"
+product_url: "https://www.amazon.com/dp/B0FVWPC95M"
+image_urls: []
+manufacturer_claims:
+  - "16 oz rechargeable self-heating mug."
+  - "Three preset temperatures: 113°F, 131°F, and 149°F."
+  - "The listing describes 1°F-precise app control."
+  - "Up to 4.7 hours of wireless warmth is stated in the listing."
+specs:
+  - "ASIN: B0FVWPC95M."
+  - "Capacity: 16 oz."
+  - "Temperature presets: 113°F, 131°F, and 149°F."
+  - "App: optional app-based degree-by-degree temperature control; manual button provides three presets."
+  - "Battery: up to 4.7 hours wireless warmth, according to the listing."
+  - "Charging: charging coaster and cable included."
+  - "Included: mug, spill-resistant lid, charging cable, charging coaster, quick-start guide."
+  - "Features listed: auto shutoff, standby mode when empty, two-hour auto power-down on charging base."
+  - "Material: stainless steel, vacuum insulated; listed item weight 1.7 lb."
+  - "Care: hand wash only; no dishwasher or microwave."
+hands_on_notes:
+  - "Based on the Amazon listing information extracted by TinyFish; the product page later presented a CAPTCHA when image URLs were checked."
+  - "No product image URL was captured for this ASIN. The video workflow may therefore have no downloaded product photo for this item."
+pros:
+  - "App control and manual temperature presets are both listed."
+  - "Up to 4.7 hours of cordless warmth is claimed by the listing."
+  - "Spill-resistant lid and charging coaster are included."
+cons:
+  - "The stated runtime is a seller claim and was not independently tested."
+  - "No verified image URL was captured during research."
+not_for:
+  - "Shoppers who require independent battery-runtime testing or confirmed product images."
+use_cases:
+  - "Keeping coffee warm at a desk"
+  - "App-based or manual temperature adjustment"
+notes: |
+  Research basis: TinyFish captured listing details, but a later image-gallery check encountered an Amazon CAPTCHA.
+  Do not imply hands-on testing or use an image from another model as a substitute.
