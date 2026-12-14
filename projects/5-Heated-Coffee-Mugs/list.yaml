@@ -1,4 +1,4 @@
-title: "5 Heated Coffee Mugs and Mug Warmers Compared"
+title: "6 Heated Coffee Mugs and Mug Warmers Compared"
 keywords:
   - self heating coffee mug
   - temperature control smart mug
@@ -7,21 +7,32 @@ keywords:
   - coffee cup warmer set
 products:
   - id: B07NQPYGYD
-    label: "Ember"
+    label: "Ember Mug 2"
     best_for: "App-controlled temperature precision"
+    price_snapshot: "$79.99"
+    rating_snapshot: "4.2/5"
+    commission_snapshot: "4.50%"
+    affiliate_url: "https://link.amazon/B0cB4CViT"
     image_urls:
       - "https://m.media-amazon.com/images/I/41LylpkJX2L._AC_SX569_.jpg"
       - "https://m.media-amazon.com/images/I/51bxpaeCYQL.SX522_.jpg"
-      - "https://m.media-amazon.com/images/I/21LtKjPOR0L._AC_US100_.jpg"
   - id: B0B6JTX6NB
-    label: "Nextmug"
+    label: "Nextmug 14 oz"
     best_for: "Simple no-app temperature presets"
+    price_snapshot: "$89.95"
+    rating_snapshot: "4.2/5"
+    commission_snapshot: "4.50%"
+    affiliate_url: "https://link.amazon/B03a4Oc1N"
     image_urls:
       - "https://m.media-amazon.com/images/I/71D51fALypL._AC_SX569_.jpg"
       - "https://images-na.ssl-images-amazon.com/images/I/71WpCXsPbML._AC_UL232_SR232,232_.jpg"
   - id: B0GJR21ZH2
-    label: "Supsonic"
+    label: "Supsonic S2"
     best_for: "Three preset heat levels"
+    price_snapshot: "$69.99"
+    rating_snapshot: "4.3/5"
+    commission_snapshot: "4.50%"
+    affiliate_url: "https://link.amazon/B08nFHIxX"
     image_urls:
       - "https://m.media-amazon.com/images/I/61VgIqCrleL._AC_SX569_.jpg"
       - "https://m.media-amazon.com/images/I/71FVuNcpeUL._AC_SX569_.jpg"
@@ -29,20 +40,42 @@ products:
   - id: B0FVWPC95M
     label: "Kepwam T1"
     best_for: "App precision with manual controls"
-    image_urls: []
+    price_snapshot: "$62.99"
+    rating_snapshot: "4.4/5"
+    commission_snapshot: "4.50%"
+    affiliate_url: "https://link.amazon/B0e5su8fu"
+    image_urls:
+      - "https://m.media-amazon.com/images/I/61ZowSrHcyL.jpg"
   - id: B0BYTZ9Q6D
-    label: "iKago"
+    label: "iKago Mug Warmer Set"
     best_for: "Corded mug warmer plate set"
+    price_snapshot: "$47.19"
+    rating_snapshot: "4.6/5"
+    commission_snapshot: "4.50%"
+    affiliate_url: "https://link.amazon/B0bnCE3qY"
     image_urls:
       - "https://m.media-amazon.com/images/I/61p1Tbp6LxL._AC_SX569_.jpg"
       - "https://images-na.ssl-images-amazon.com/images/I/61jxyTwnvvL._AC_UL232_SR232,232_.jpg"
       - "https://images-na.ssl-images-amazon.com/images/I/61yWdYlb5JL._AC_UL165_SR165,165_.jpg"
+  - id: B0H6X193CX
+    label: "EDENPEER EC1"
+    best_for: "Large-capacity battery-powered travel mug"
+    price_snapshot: "$99.99"
+    rating_snapshot: "3.8/5"
+    commission_snapshot: "4.50%"
+    affiliate_url: "https://link.amazon/B03Y10Do1"
+    image_urls:
+      - "https://m.media-amazon.com/images/I/513v-aMDqsL._AC_SL1500_.jpg"
+      - "https://m.media-amazon.com/images/I/513v-aMDqsL._AC_SY879_.jpg"
 order: ascending
-criteria: "Informational comparison based on features stated on the product listings: capacity, temperature settings, app or manual controls, battery or corded power, included charging accessories, and safety features. Four products are self-heating mugs; the iKago is a corded warming plate and mug set. This is not a tested ranking and does not identify a performance winner."
+criteria: "Informational comparison based on listed capacity, temperature settings, app/manual controls, battery or corded power, accessories and safety features. Five products are rechargeable self-heating mugs; iKago is a corded warming plate and mug set. This is not a hands-on tested ranking and does not identify a performance winner."
 category: "Heated coffee mugs and mug warmers"
-audience: "Coffee and tea drinkers comparing ways to keep drinks at a preferred temperature at home or at a desk."
+audience: "Coffee and tea drinkers comparing ways to keep drinks at a preferred temperature at home, at a desk or while travelling."
+price_rating_note: "Prices and ratings are user-supplied snapshots and may change. Do not present them as live prices or independently verified review data. Commission rate is supplied by the user and is not a product feature."
 notes: |
-  Research performed with TinyFish against the five exact Amazon ASIN listings.
+  Research performed with TinyFish against the Amazon ASIN listings; EDENPEER B0H6X193CX was researched on Dec 14, 2026.
+  User supplied affiliate short links, commission rate, price and rating snapshots. Preserve the supplied affiliate URLs.
   Do not imply hands-on testing, independent verification, or measured performance.
-  Avoid current prices, ratings, review counts, availability, and battery runtime claims beyond the seller-stated figures included in facts.
+  Treat battery runtimes and other performance statements as seller claims.
   Explicitly explain that the iKago product is a warming plate set, not a rechargeable self-heating mug.
+  The EDENPEER listing states 18,000mAh, 14oz, four presets (120/130/140/150°F), USB-C and 6–8 hours claimed runtime; do not imply independent verification.
