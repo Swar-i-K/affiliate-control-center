@@ -1,0 +1,45 @@
+asin: B07NQPYGYD
+product_name: "Ember Temperature Control Smart Mug 2, 10 oz"
+brand: "Ember"
+short_name: "Ember Mug 2"
+category: "Self-heating coffee mugs"
+audience: "Coffee and tea drinkers who want app-based temperature control."
+affiliate_url: "https://www.amazon.com/dp/B07NQPYGYD?plpRedirect=mhFallback&ref=clp_hp_h_pc&th=1"
+product_url: "https://www.amazon.com/dp/B07NQPYGYD"
+image_urls:
+  - "https://m.media-amazon.com/images/I/41LylpkJX2L._AC_SX569_.jpg"
+  - "https://m.media-amazon.com/images/I/51bxpaeCYQL.SX522_.jpg"
+  - "https://m.media-amazon.com/images/I/21LtKjPOR0L._AC_US100_.jpg"
+manufacturer_claims:
+  - "10 oz app-controlled heated coffee mug."
+  - "Temperature range listed as 120°F to 145°F, adjustable by degree in the app."
+  - "Up to 80–90 minutes of warmth away from the charging coaster is stated in the listing."
+  - "Charging coaster is described as providing all-day warmth."
+specs:
+  - "ASIN: B07NQPYGYD."
+  - "Capacity: 10 oz."
+  - "Temperature range: 120°F–145°F; default setting stated as 135°F without the app."
+  - "Battery: up to 80–90 minutes wireless use, according to the listing."
+  - "Charging: charging coaster and adapter included."
+  - "Features: app temperature control, LED indicator, motion-based auto-sleep, remembers last setting."
+  - "Material: stainless steel."
+  - "Care: hand wash only; listing describes the mug as submersible to 1 meter."
+hands_on_notes:
+  - "Based on the Amazon listing; not hands-on tested."
+  - "The product is designed around app-based temperature adjustment and a charging coaster."
+pros:
+  - "Degree-by-degree temperature control through the app is listed."
+  - "Charging coaster is included for continued warming while docked."
+  - "Motion-based sleep and wake features are listed."
+cons:
+  - "The stated wireless battery life is limited to around 80–90 minutes."
+  - "Full temperature control features require the Ember app."
+not_for:
+  - "People who want long cordless runtime without returning the mug to its coaster."
+use_cases:
+  - "Keeping coffee or tea warm at a desk"
+  - "App-controlled beverage temperature"
+notes: |
+  Research basis: TinyFish accessed the exact Amazon ASIN listing.
+  Treat battery runtime and features as seller/listing claims, not independently measured facts.
+  Do not state that the presenter personally tested this product.
