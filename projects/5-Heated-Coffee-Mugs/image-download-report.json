@@ -3,23 +3,11 @@
   "products": [
     {
       "asin": "B07NQPYGYD",
-      "saved": [
-        {
-          "file": "projects/B07NQPYGYD/assets/product-image-01.jpg",
-          "source_url": "https://m.media-amazon.com/images/I/41LylpkJX2L._AC_SX569_.jpg",
-          "final_url": "https://m.media-amazon.com/images/I/41LylpkJX2L._AC_SX569_.jpg",
-          "sha256": "5c74482317f01e569d4a57b32cf45556dced30e8f93de4bb90c561074500ab20",
-          "width": 569
-        },
-        {
-          "file": "projects/B07NQPYGYD/assets/product-image-02.jpg",
-          "source_url": "https://m.media-amazon.com/images/I/51bxpaeCYQL.SX522_.jpg",
-          "final_url": "https://m.media-amazon.com/images/I/51bxpaeCYQL.SX522_.jpg",
-          "sha256": "b26fe803d3892877c9cf0a4b32fc535071221bad74abd8ba01120b47cda938cc",
-          "width": 522
-        }
+      "saved": [],
+      "duplicates": [
+        "https://m.media-amazon.com/images/I/41LylpkJX2L._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/51bxpaeCYQL.SX522_.jpg"
       ],
-      "duplicates": [],
       "rejected": [
         {
           "url": "https://m.media-amazon.com/images/I/21LtKjPOR0L._AC_US100_.jpg",
@@ -29,48 +17,32 @@
     },
     {
       "asin": "B0B6JTX6NB",
-      "saved": [
-        {
-          "file": "projects/B0B6JTX6NB/assets/product-image-01.jpg",
-          "source_url": "https://m.media-amazon.com/images/I/71D51fALypL._AC_SX569_.jpg",
-          "final_url": "https://m.media-amazon.com/images/I/71D51fALypL._AC_SX569_.jpg",
-          "sha256": "f93d00728c06e55d876da9a851a7a81df7de41a3d11a47f0966617afb2fa5ee2",
-          "width": 569
-        },
-        {
-          "file": "projects/B0B6JTX6NB/assets/product-image-02.jpg",
-          "source_url": "https://images-na.ssl-images-amazon.com/images/I/71WpCXsPbML._AC_UL232_SR232,232_.jpg",
-          "final_url": "https://images-na.ssl-images-amazon.com/images/I/71WpCXsPbML._AC_UL232_SR232,232_.jpg",
-          "sha256": "91aca0138b5a74aafc9f56fda53c2b29f1157ef8f8611dfb0ec9158a8c7a03f6",
-          "width": 232
-        }
+      "saved": [],
+      "duplicates": [
+        "https://m.media-amazon.com/images/I/71D51fALypL._AC_SX569_.jpg",
+        "https://images-na.ssl-images-amazon.com/images/I/71WpCXsPbML._AC_UL232_SR232,232_.jpg"
       ],
-      "duplicates": [],
       "rejected": []
     },
     {
       "asin": "B0GJR21ZH2",
+      "saved": [],
+      "duplicates": [
+        "https://m.media-amazon.com/images/I/61VgIqCrleL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71FVuNcpeUL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/714dpQkzfkL._AC_SX569_.jpg"
+      ],
+      "rejected": []
+    },
+    {
+      "asin": "B0FVWPC95M",
       "saved": [
         {
-          "file": "projects/B0GJR21ZH2/assets/product-image-01.jpg",
-          "source_url": "https://m.media-amazon.com/images/I/61VgIqCrleL._AC_SX569_.jpg",
-          "final_url": "https://m.media-amazon.com/images/I/61VgIqCrleL._AC_SX569_.jpg",
-          "sha256": "01c164abe087f5b874f3ffff5e1b41932b26157fb2bd76a651f95050728f7e4f",
-          "width": 569
-        },
-        {
-          "file": "projects/B0GJR21ZH2/assets/product-image-02.jpg",
-          "source_url": "https://m.media-amazon.com/images/I/71FVuNcpeUL._AC_SX569_.jpg",
-          "final_url": "https://m.media-amazon.com/images/I/71FVuNcpeUL._AC_SX569_.jpg",
-          "sha256": "4b070a6b460b40fbc92aa9707747dd76145a88ff3c9070d9550ad173bb4cc550",
-          "width": 569
-        },
-        {
-          "file": "projects/B0GJR21ZH2/assets/product-image-03.jpg",
-          "source_url": "https://m.media-amazon.com/images/I/714dpQkzfkL._AC_SX569_.jpg",
-          "final_url": "https://m.media-amazon.com/images/I/714dpQkzfkL._AC_SX569_.jpg",
-          "sha256": "56b8ce7d4b0fba8b6c89fc7f1f0353295c9130bf9324e3caaaf51d7aa79a031d",
-          "width": 569
+          "file": "projects/B0FVWPC95M/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/61ZowSrHcyL.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/61ZowSrHcyL.jpg",
+          "sha256": "662f1af618a23f7e7bd9a053dde52f2cf3fb5d31946e553337fa17f9f8e2f0af",
+          "width": 1600
         }
       ],
       "duplicates": [],
@@ -78,37 +50,29 @@
     },
     {
       "asin": "B0BYTZ9Q6D",
+      "saved": [],
+      "duplicates": [
+        "https://m.media-amazon.com/images/I/61p1Tbp6LxL._AC_SX569_.jpg",
+        "https://images-na.ssl-images-amazon.com/images/I/61jxyTwnvvL._AC_UL232_SR232,232_.jpg",
+        "https://images-na.ssl-images-amazon.com/images/I/61yWdYlb5JL._AC_UL165_SR165,165_.jpg",
+        "https://images-na.ssl-images-amazon.com/images/I/816y+QdHi2L._AC_UL165_SR165,165_.jpg"
+      ],
+      "rejected": []
+    },
+    {
+      "asin": "B0H6X193CX",
       "saved": [
         {
-          "file": "projects/B0BYTZ9Q6D/assets/product-image-01.jpg",
-          "source_url": "https://m.media-amazon.com/images/I/61p1Tbp6LxL._AC_SX569_.jpg",
-          "final_url": "https://m.media-amazon.com/images/I/61p1Tbp6LxL._AC_SX569_.jpg",
-          "sha256": "7a205bf292dbaaa179bd5fc7c9702e9a9d70087931839274268e44e6a36adce5",
-          "width": 569
-        },
-        {
-          "file": "projects/B0BYTZ9Q6D/assets/product-image-02.jpg",
-          "source_url": "https://images-na.ssl-images-amazon.com/images/I/61jxyTwnvvL._AC_UL232_SR232,232_.jpg",
-          "final_url": "https://images-na.ssl-images-amazon.com/images/I/61jxyTwnvvL._AC_UL232_SR232,232_.jpg",
-          "sha256": "162f8f464df3820555c7bcebdcc85fb385813b6fe8bbb6c67519fb9f770eae36",
-          "width": 232
-        },
-        {
-          "file": "projects/B0BYTZ9Q6D/assets/product-image-03.jpg",
-          "source_url": "https://images-na.ssl-images-amazon.com/images/I/61yWdYlb5JL._AC_UL165_SR165,165_.jpg",
-          "final_url": "https://images-na.ssl-images-amazon.com/images/I/61yWdYlb5JL._AC_UL165_SR165,165_.jpg",
-          "sha256": "e31c1f19dee5e1bb1b70bf9fb2ce1e500cb9d22d26d6c96e2ad18969c6343d81",
-          "width": 165
-        },
-        {
-          "file": "projects/B0BYTZ9Q6D/assets/product-image-04.jpg",
-          "source_url": "https://images-na.ssl-images-amazon.com/images/I/816y+QdHi2L._AC_UL165_SR165,165_.jpg",
-          "final_url": "https://images-na.ssl-images-amazon.com/images/I/816y+QdHi2L._AC_UL165_SR165,165_.jpg",
-          "sha256": "9223f87092e3a572879b000d95c3376971d012afbf197acae1e983776a956cff",
-          "width": 165
+          "file": "projects/B0H6X193CX/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/513v-aMDqsL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/513v-aMDqsL._AC_SL1500_.jpg",
+          "sha256": "8e2f462d0d5de9f9bd608cdd06883db3815a07295e43c53dce407cf12a3f4e72",
+          "width": 775
         }
       ],
-      "duplicates": [],
+      "duplicates": [
+        "https://m.media-amazon.com/images/I/513v-aMDqsL._AC_SY879_.jpg"
+      ],
       "rejected": []
     }
   ]
