@@ -12,7 +12,7 @@ MAX_BYTES = 20 * 1024 * 1024
 MAX_PIXELS = 40_000_000
 MAX_URLS_PER_ASIN = 20
 MAX_REDIRECTS = 5
-MIN_DIMENSION = 160
+MIN_DIMENSION = 480          # the video agent skips photos under 480 px (assets.min_image_px), so reject them here instead of saving dead files
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 ImageFile.LOAD_TRUNCATED_IMAGES = False
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
