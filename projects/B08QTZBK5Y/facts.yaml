@@ -5,6 +5,12 @@ short_name: "Vicks VapoShower Plus"
 category: "Aromatherapy shower steamers"
 audience: "Shoppers looking for an eucalyptus-and-menthol scented shower tablet from a familiar personal-care brand."
 product_url: "https://www.amazon.com/dp/B08QTZBK5Y"
+affiliate_url: "https://link.amazon/B05B6MbTF"
+affiliate_commission_rate: "1.00%"
+price_snapshot: "$24.99"
+rating_snapshot: "4.5/5"
+brand: "Vicks"
+associate_category: "Health & Household"
 image_urls:
   - "https://m.media-amazon.com/images/I/71zb771TkmL.jpg"
 manufacturer_claims:
