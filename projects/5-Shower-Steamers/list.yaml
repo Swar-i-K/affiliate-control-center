@@ -11,26 +11,58 @@ keywords:
 products:
   - id: B08FDCLXNP
     label: "Body Restore Calm 15-Pack"
+    brand: "Body Restore"
+    category: "Beauty & Grooming"
+    affiliate_url: "https://link.amazon/B03KmaZfC"
+    commission_rate: "3.00%"
+    price_snapshot: "  - id: B08FDCLXNP
+    label: "Body Restore Calm 15-Pack"
+8.76"
+    rating_snapshot: "4.5/5"
     best_for: "A lavender-focused 15-tablet pack"
     image_urls:
       - "https://m.media-amazon.com/images/I/61WUOM6A79L._AC_UL450_SY450_QL70_.jpg"
   - id: B08QTZBK5Y
     label: "Vicks VapoShower Plus"
+    brand: "Vicks"
+    category: "Health & Household"
+    affiliate_url: "https://link.amazon/B05B6MbTF"
+    commission_rate: "1.00%"
+    price_snapshot: "$24.99"
+    rating_snapshot: "4.5/5"
     best_for: "A 12-count eucalyptus-and-menthol option"
     image_urls:
       - "https://m.media-amazon.com/images/I/71zb771TkmL.jpg"
   - id: B0BJYCRS51
     label: "Body Restore Bloom 6-Pack"
+    brand: "Body Restore"
+    category: "Beauty & Grooming"
+    affiliate_url: "https://link.amazon/B09LafjSp"
+    commission_rate: "3.00%"
+    price_snapshot: "$9.99"
+    rating_snapshot: "4.5/5"
     best_for: "A six-tablet gift-oriented variety"
     image_urls:
       - "https://m.media-amazon.com/images/I/71tsJE8r5BL._AC_SL1500_.jpg"
   - id: B0CKFGJHQ2
     label: "The Herbal Zen 14-Pack"
+    brand: "The Herbal Zen"
+    category: "Handmade"
+    affiliate_url: "https://link.amazon/B05tS7EUq"
+    commission_rate: "5.00%"
+    price_snapshot: "$35.99"
+    rating_snapshot: "4.6/5"
     best_for: "A seven-blend essential-oil variety set"
     image_urls:
       - "https://m.media-amazon.com/images/I/81JSwr7Y4yL.jpg"
   - id: B0GJBDD52B
     label: "PEEPUL 10-Pack"
+    brand: "PEEPUL"
+    category: "Beauty & Grooming"
+    affiliate_url: "https://link.amazon/B07yHkL6N"
+    commission_rate: "3.00%"
+    price_snapshot: "$6.29"
+    rating_snapshot: "4.4/5"
     best_for: "A budget-oriented ten-tablet variety pack"
     image_urls:
       - "https://m.media-amazon.com/images/I/81-krGWJxBL._AC_UL450_SY450_QL70_.jpg"
@@ -38,7 +70,7 @@ order: ascending
 criteria: "An informational comparison organized in the user's supplied order, using pack size, scent profile and product format from ASIN-matched listings. This is not a hands-on test or an objective performance ranking."
 notes: |
   Product order is the user's supplied order. Do not call this a tested ranking.
-  No Amazon Associates affiliate URLs or tracking tag were supplied. Use product_url only as a reference; do not invent affiliate tags or claim that direct links are commission-tracked.
+  Affiliate URLs, commission rates, prices and ratings are supplied by the user and recorded as snapshots; verify prices and ratings again before publication.
   Current prices, ratings, review counts, and sales figures must not be included in narration because they change.
   Product descriptions and benefits are seller/listing claims, not independently verified health outcomes.
   Do not claim these products treat congestion, colds, sinus symptoms, anxiety, stress, or any medical condition.
