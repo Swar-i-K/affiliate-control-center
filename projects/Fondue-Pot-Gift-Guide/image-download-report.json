@@ -1,0 +1,75 @@
+{
+  "project": "Fondue-Pot-Gift-Guide",
+  "products": [
+    {
+      "asin": "B00018RR48",
+      "saved": [
+        {
+          "file": "projects/B00018RR48/assets/product-image-01.jpg",
+          "source_url": "https://www.cuisinart.com/dw/image/v2/ABAF_PRD/on/demandware.static/-/Sites-master-us/default/dw4b5db955/images/large/cfo3ssnas.jpg?sw=1200&sh=1200&sm=fit",
+          "final_url": "https://www.cuisinart.com/dw/image/v2/ABAF_PRD/on/demandware.static/-/Sites-master-us/default/dw4b5db955/images/large/cfo3ssnas.jpg?sw=1200&sh=1200&sm=fit",
+          "sha256": "e387943ed5985ca19a5f68fe09263d97561b575fde6757e3003cf8e5c97bdb3a",
+          "width": 1200
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0D6GSQJWY",
+      "saved": [
+        {
+          "file": "projects/B0D6GSQJWY/assets/product-image-01.jpg",
+          "source_url": "https://hamiltonbeach.com/media/pdphero/86202-hero.jpg",
+          "final_url": "https://hamiltonbeach.com/media/pdphero/86202-hero.jpg",
+          "sha256": "c5f431ddcf62ccd69439ed5bf5cc6f3be948d76515304cce0f77c388108923cb",
+          "width": 1000
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B005QSI52G",
+      "saved": [
+        {
+          "file": "projects/B005QSI52G/assets/product-image-01.jpg",
+          "source_url": "https://nostalgiaproducts.com/cdn/shop/products/FPS200_NW_Chocolate_NoProps_1400x1400.jpg?v=1680529928",
+          "final_url": "https://nostalgiaproducts.com/cdn/shop/products/FPS200_NW_Chocolate_NoProps_1400x1400.jpg?v=1680529928",
+          "sha256": "f454ba76f3e958e41851ad335d9bf9ca6fc51dc2c2045165e366b2cf14d32600",
+          "width": 1400
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B01FNUKUN8",
+      "saved": [
+        {
+          "file": "projects/B01FNUKUN8/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/61zXlvFpquL.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/61zXlvFpquL.jpg",
+          "sha256": "0f83a757af826e076e68d2698076d45befea43f517fc201cc4d735be66bbe440",
+          "width": 1500
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B09TTFD6C1",
+      "saved": [
+        {
+          "file": "projects/B09TTFD6C1/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71F8q28QRnL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71F8q28QRnL._AC_SL1500_.jpg",
+          "sha256": "d7f6f34b8d1b83bc5baa4b1ab5b57a10805669eb65bccb03c702a32d21f49e0d",
+          "width": 1500
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    }
+  ]
+}
