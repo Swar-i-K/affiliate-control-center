@@ -1,0 +1,69 @@
+{
+  "project": "5-Shower-Steamers",
+  "products": [
+    {
+      "asin": "B08FDCLXNP",
+      "saved": [],
+      "duplicates": [],
+      "rejected": [
+        {
+          "url": "https://m.media-amazon.com/images/I/61WUOM6A79L._AC_UL450_SY450_QL70_.jpg",
+          "reason": "Image too small: 283x450"
+        }
+      ]
+    },
+    {
+      "asin": "B08QTZBK5Y",
+      "saved": [
+        {
+          "file": "projects/B08QTZBK5Y/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71zb771TkmL.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71zb771TkmL.jpg",
+          "sha256": "4b92e6babedc8ad607bac2bbadd060d7984b07d2e9f25a19ff5904a36940807d",
+          "width": 2122
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0BJYCRS51",
+      "saved": [
+        {
+          "file": "projects/B0BJYCRS51/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71tsJE8r5BL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71tsJE8r5BL._AC_SL1500_.jpg",
+          "sha256": "2e56550f7666f90a3829fe8838cad1bb0ed5c6f250d346faf38b0d388d3b2130",
+          "width": 935
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0CKFGJHQ2",
+      "saved": [
+        {
+          "file": "projects/B0CKFGJHQ2/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/81JSwr7Y4yL.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/81JSwr7Y4yL.jpg",
+          "sha256": "fdfe09b6b6642cfef183522bbc3cda7e63ef54fb28969609daf556d835f6b11e",
+          "width": 2560
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0GJBDD52B",
+      "saved": [],
+      "duplicates": [],
+      "rejected": [
+        {
+          "url": "https://m.media-amazon.com/images/I/81-krGWJxBL._AC_UL450_SY450_QL70_.jpg",
+          "reason": "Image too small: 450x329"
+        }
+      ]
+    }
+  ]
+}
