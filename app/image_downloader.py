@@ -10,7 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = ROOT / "projects"
 MAX_BYTES = 20 * 1024 * 1024
 MAX_PIXELS = 40_000_000
-MAX_URLS_PER_ASIN = 20
 MAX_REDIRECTS = 5
 MIN_DIMENSION = 480          # the video agent skips photos under 480 px (assets.min_image_px), so reject them here instead of saving dead files
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS
@@ -111,7 +110,7 @@ def urls_from(value) -> list[str]:
         url = item.get("url") if isinstance(item, dict) else item
         if isinstance(url, str) and url.strip():
             out.append(url.strip())
-    return list(dict.fromkeys(out))[:MAX_URLS_PER_ASIN]
+    return list(dict.fromkeys(out))
 
 def collect(project: str) -> dict[str, list[str]]:
     folder = PROJECTS / project
@@ -142,7 +141,7 @@ def collect(project: str) -> dict[str, list[str]]:
             continue
         facts = load_yaml(PROJECTS / asin / "facts.yaml")
         result.setdefault(asin, [])
-        result[asin] = list(dict.fromkeys(result[asin] + urls_from(facts.get("image_urls")) + inline))[:MAX_URLS_PER_ASIN]
+        result[asin] = list(dict.fromkeys(result[asin] + urls_from(facts.get("image_urls")) + inline))
     return result
 
 def hamming(a: int, b: int) -> int:
@@ -168,7 +167,7 @@ def download_asin(asin: str, urls: list[str]) -> dict:
     exact, perceptual = existing_hashes(assets)
     report = {"asin": asin, "saved": [], "duplicates": [], "rejected": []}
     seq = 1
-    for url in urls[:MAX_URLS_PER_ASIN]:
+    for url in urls:
         try:
             data, final_url = fetch_bytes(url)
             sha, phash, jpeg, width = inspect_image(data)
