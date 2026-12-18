@@ -16,6 +16,7 @@ specs:
   - "Display gradually brightens as the alarm approaches and dims into an evening/night mode."
   - "Sleep sensing uses room temperature, presence detection, ultrasound, breathing, and proximity; no wearable is required, according to Amazon."
 best_for: "Alexa users who want a customizable smart bedside clock with sleep-aware alarm features."
+audience: "Alexa users looking for a customizable smart bedside clock with sleep-aware alarm features, rather than a dedicated sunrise lamp and sound machine."
 pros:
   - "Highly customizable clock faces and Alexa voice features."
   - "Camera-free design and smart alarm window."
