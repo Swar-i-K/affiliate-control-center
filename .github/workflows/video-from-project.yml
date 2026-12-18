@@ -23,7 +23,7 @@ on:
         description: Visual template
         required: true
         type: choice
-        options: [one, two, three, four, best]
+        options: [one, two, three, four, five, best]
         default: best
       length:
         description: Video length preset
