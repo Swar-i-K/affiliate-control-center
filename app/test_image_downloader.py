@@ -1,0 +1,59 @@
+"""Regression tests for processing every configured product image URL."""
+import hashlib
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import yaml
+
+from app import image_downloader as downloader
+
+
+class ImageDownloaderTests(unittest.TestCase):
+    def test_urls_from_has_no_twenty_url_cap(self):
+        urls = [f"https://images.example/{i}.jpg" for i in range(31)]
+        self.assertEqual(downloader.urls_from(urls), urls)
+
+    def test_collect_merges_every_project_and_product_url_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project = root / "Sunrise-Alarm-Clocks"
+            project.mkdir()
+            asin = "TESTIMAGE01"
+            product_dir = root / asin
+            product_dir.mkdir()
+            inline = [f"https://images.example/inline-{i}.jpg" for i in range(12)]
+            mapped = [f"https://images.example/map-{i}.jpg" for i in range(12)]
+            facts = [f"https://images.example/facts-{i}.jpg" for i in range(12)]
+            (project / "list.yaml").write_text(yaml.safe_dump({
+                "products": [{"id": asin, "image_urls": inline}],
+                "image_urls": {asin: mapped},
+            }))
+            (product_dir / "facts.yaml").write_text(yaml.safe_dump({"asin": asin, "image_urls": facts}))
+            with patch.object(downloader, "PROJECTS", root):
+                collected = downloader.collect("Sunrise-Alarm-Clocks")
+            self.assertEqual(len(collected[asin]), 36)
+            self.assertEqual(set(collected[asin]), set(inline + mapped + facts))
+
+    def test_download_asin_attempts_more_than_twenty_urls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            urls = [f"https://images.example/{i}.jpg" for i in range(27)]
+
+            def fake_inspect(data):
+                digest = hashlib.sha256(data).digest()
+                return digest.hex(), int.from_bytes(digest[:8], "big"), b"jpeg-test", 1200
+
+            with patch.object(downloader, "PROJECTS", root), \
+                 patch.object(downloader, "fetch_bytes", side_effect=lambda url: (url.encode(), url)), \
+                 patch.object(downloader, "inspect_image", side_effect=fake_inspect), \
+                 patch.object(downloader.time, "sleep"):
+                result = downloader.download_asin("TESTIMAGE02", urls)
+            self.assertEqual(len(result["saved"]), 27)
+            self.assertEqual(result["rejected"], [])
+            self.assertEqual(len(list((root / "TESTIMAGE02" / "assets").glob("product-image-*.jpg"))), 27)
+
+
+if __name__ == "__main__":
+    unittest.main()
