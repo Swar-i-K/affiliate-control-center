@@ -26,6 +26,7 @@ For list/comparison projects, URLs can be placed in each product's facts.yaml, d
 ## Behavior and safeguards
 
 - Accepts HTTP(S) image URLs from public hosts; checks redirects and rejects private/local network destinations.
+- Attempts every distinct configured image URL per ASIN; there is no 20-image URL cap. The downloader consumes URLs supplied in project YAML; it does not independently scrape Amazon product pages.
 - Enforces a 20 MB download limit and 160 px minimum dimensions.
 - Verifies the actual image format and decodability; normalizes accepted images to JPEG.
 - Deduplicates exact copies and near-identical images within each ASIN folder, including against existing image assets.
