@@ -1,0 +1,89 @@
+{
+  "project": "Sunrise-Alarm-Clocks",
+  "products": [
+    {
+      "asin": "B0DGXD6WVW",
+      "saved": [
+        {
+          "file": "projects/B0DGXD6WVW/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/81mP2pftHML._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/81mP2pftHML._AC_SL1500_.jpg",
+          "sha256": "9d29b7c8d846991b98efe45eb0eb580bb8dcd1b02f53722f284205bfb157bbab",
+          "width": 1321
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0HFT42P7X",
+      "saved": [
+        {
+          "file": "projects/B0HFT42P7X/assets/product-image-01.jpg",
+          "source_url": "https://images.squarespace-cdn.com/content/v1/55c41255e4b0700d65dd29ca/668a0b90-d709-411e-8998-5f0b644db692/vivlux-hatch-alarm-clock-dupe-amazon.png?format=1500w",
+          "final_url": "https://images.squarespace-cdn.com/content/v1/55c41255e4b0700d65dd29ca/668a0b90-d709-411e-8998-5f0b644db692/vivlux-hatch-alarm-clock-dupe-amazon.png?format=1500w",
+          "sha256": "7643e3621ab1012693cb3e5f1367e48109dcd88726bc0c3ce24af377636d90fa",
+          "width": 1500
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0FRPDXJYC",
+      "saved": [
+        {
+          "file": "projects/B0FRPDXJYC/assets/product-image-01.jpg",
+          "source_url": "https://assets.aboutamazon.com/dims4/default/2dfd531/2147483647/strip/true/crop/2000x1126+0+0/resize/1320x743!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F55%2Fe2%2F887d99e84bb6b250e22ca74534b1%2Fechotime-lifestyle-hero-amazonnews-ck102526.png",
+          "final_url": "https://assets.aboutamazon.com/dims4/default/2dfd531/2147483647/strip/true/crop/2000x1126+0+0/resize/1320x743!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F55%2Fe2%2F887d99e84bb6b250e22ca74534b1%2Fechotime-lifestyle-hero-amazonnews-ck102526.png",
+          "sha256": "6f96233842b88594900435a5381fa7c5dbbbe0f9e1bd80d9f8cca847dc9cbeb1",
+          "width": 1320
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0BZW7WY5M",
+      "saved": [
+        {
+          "file": "projects/B0BZW7WY5M/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/31Iqmf4DppL.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/31Iqmf4DppL.jpg",
+          "sha256": "2d0cc65329e8e92aeb30312b317fe7ef786ec00e241c7261b7cff5463a5cadf8",
+          "width": 500
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B081CHLF46",
+      "saved": [
+        {
+          "file": "projects/B081CHLF46/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/61Hx5h-nysL.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/61Hx5h-nysL.jpg",
+          "sha256": "52f03d0f65d26ed4e704a8887bbffa4e5e58d90c6ccd402ec78386e8eee49a07",
+          "width": 1600
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    },
+    {
+      "asin": "B0D5MG7K8R",
+      "saved": [
+        {
+          "file": "projects/B0D5MG7K8R/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71fszPLi8kL.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71fszPLi8kL.jpg",
+          "sha256": "beef7767bdf789c76cdf8ada47814df03628a986ac8b62fce814ad7423b6dd88",
+          "width": 1400
+        }
+      ],
+      "duplicates": [],
+      "rejected": []
+    }
+  ]
+}
