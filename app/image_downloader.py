@@ -252,7 +252,16 @@ def main() -> int:
                 log.warning("Amazon image discovery failed for %s: %s", asin, exc)
                 report["products"].append({"asin": asin, "saved": [], "duplicates": [], "rejected": [{"url": "https://www.amazon.com/dp/" + asin, "reason": "listing discovery failed: " + str(exc)}]})
                 continue
-        report["products"].append(download_asin(asin, urls))
+        if not urls:
+            report["missing_assets"].append(asin)
+            report["products"].append({"asin": asin, "saved": [], "duplicates": [], "rejected": [{"url": "https://www.amazon.com/dp/" + asin, "reason": "Amazon listing exposed no usable image URLs"}]})
+            log.error("No downloadable product images found for %s", asin)
+            continue
+        product_report = download_asin(asin, urls)
+        report["products"].append(product_report)
+        assets = PROJECTS / asin / "assets"
+        if not existing_hashes(assets)[0]:
+            report["missing_assets"].append(asin)
     report_path = PROJECTS / args.project / "image-download-report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     saved = sum(len(x["saved"]) for x in report["products"])
