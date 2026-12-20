@@ -196,20 +196,42 @@ def main() -> int:
     if not args.project.replace("-", "").replace("_", "").isalnum():
         parser.error("Invalid project name")
     mapping = collect(args.project)
-    report = {"project": args.project, "products": []}
+    report = {"project": args.project, "products": [], "missing_assets": []}
     for asin, urls in mapping.items():
         if not asin.replace("-", "").replace("_", "").isalnum():
             raise SystemExit(f"Unsafe product folder ID: {asin!r}")
         if urls:
-            report["products"].append(download_asin(asin, urls))
+            item = download_asin(asin, urls)
+            item["configured_urls"] = len(urls)
+            report["products"].append(item)
         else:
-            log.info("No image_urls configured for %s; existing assets unchanged", asin)
+            assets = PROJECTS / asin / "assets"
+            exact, _ = existing_hashes(assets)
+            item = {"asin": asin, "configured_urls": 0, "saved": [], "duplicates": [],
+                    "rejected": [], "existing_valid_images": len(exact)}
+            report["products"].append(item)
+            if not exact:
+                report["missing_assets"].append(asin)
+                log.error(
+                    "No image URLs or usable existing images for %s. Add rights-cleared image_urls "
+                    "to the product facts.yaml or project list.yaml; the downloader does not scrape "
+                    "Amazon listing images.",
+                    asin,
+                )
+            else:
+                log.info("No image_urls configured for %s; keeping %s existing valid images",
+                         asin, len(exact))
     report_path = PROJECTS / args.project / "image-download-report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    log.info("Image stage finished: %s saved, %s duplicates, %s rejected",
-             sum(len(x["saved"]) for x in report["products"]),
-             sum(len(x["duplicates"]) for x in report["products"]),
-             sum(len(x["rejected"]) for x in report["products"]))
+    saved = sum(len(x["saved"]) for x in report["products"])
+    duplicates = sum(len(x["duplicates"]) for x in report["products"])
+    rejected = sum(len(x["rejected"]) for x in report["products"])
+    log.info("Image stage finished: %s saved, %s duplicates, %s rejected, %s products missing assets",
+             saved, duplicates, rejected, len(report["missing_assets"]))
+    if report["missing_assets"]:
+        log.error("Downloader cannot hand off an incomplete project. Missing assets for: %s",
+                  ", ".join(report["missing_assets"]))
+        return 2
     return 0
 
 if __name__ == "__main__":
