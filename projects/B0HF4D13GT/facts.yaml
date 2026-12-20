@@ -19,3 +19,11 @@ cons:
 sources:
   - "https://www.amazon.com/dp/B0HF4D13GT"
 notes: "Keep narration limited to the user-supplied title until the current ASIN listing is verified. Do not infer blade count, display, runtime, or charging connector."
+image_urls:
+  - "https://m.media-amazon.com/images/I/71vdu7KEPUL._AC_SL1500_.jpg"
+  - "https://m.media-amazon.com/images/I/61kntoOwa4L._AC_SL1500_.jpg"
+  - "https://m.media-amazon.com/images/I/71olyA-BToL._AC_SL1500_.jpg"
+  - "https://m.media-amazon.com/images/I/71M5TiM0ppL._AC_SL1500_.jpg"
+  - "https://m.media-amazon.com/images/I/71L5RkdyCpL._AC_SL1500_.jpg"
+  - "https://m.media-amazon.com/images/I/71Y4chsGkBL._AC_SL1500_.jpg"
+  - "https://m.media-amazon.com/images/I/61hj06WX0vL._AC_SL1500_.jpg"
