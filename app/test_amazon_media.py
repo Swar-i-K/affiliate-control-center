@@ -41,7 +41,10 @@ class AmazonMediaTests(unittest.TestCase):
           <meta property="og:video" content="https://m.media-amazon.com/images/S/demo.mp4">
         </head><body>
           <img data-old-hires="https://m.media-amazon.com/images/I/hero.jpg">
-          <video><source type="video/mp4" src="https://m.media-amazon.com/images/S/clip.mp4"></video>
+          <video data-video-url="https://m.media-amazon.com/images/S/data-clip.mp4"><source type="video/mp4" src="https://m.media-amazon.com/images/S/clip.mp4"></video>
+          <script type="application/ld+json">
+            {"@type":"VideoObject","contentUrl":"https://m.media-amazon.com/images/S/jsonld-clip.mp4"}
+          </script>
           <img src="https://evil.example/not-allowed.jpg">
         </body></html>
         """
@@ -56,6 +59,8 @@ class AmazonMediaTests(unittest.TestCase):
         self.assertEqual(set(videos), {
             "https://m.media-amazon.com/images/S/demo.mp4",
             "https://m.media-amazon.com/images/S/clip.mp4",
+            "https://m.media-amazon.com/images/S/data-clip.mp4",
+            "https://m.media-amazon.com/images/S/jsonld-clip.mp4",
         })
 
     def test_rejects_non_amazon_page_url(self):
