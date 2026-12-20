@@ -200,18 +200,15 @@ def main() -> int:
     for asin, urls in mapping.items():
         if not asin.replace("-", "").replace("_", "").isalnum():
             raise SystemExit(f"Unsafe product folder ID: {asin!r}")
+        assets = PROJECTS / asin / "assets"
         if urls:
             item = download_asin(asin, urls)
             item["configured_urls"] = len(urls)
-            report["products"].append(item)
         else:
-            assets = PROJECTS / asin / "assets"
             exact, _ = existing_hashes(assets)
             item = {"asin": asin, "configured_urls": 0, "saved": [], "duplicates": [],
                     "rejected": [], "existing_valid_images": len(exact)}
-            report["products"].append(item)
             if not exact:
-                report["missing_assets"].append(asin)
                 log.error(
                     "No image URLs or usable existing images for %s. Add rights-cleared image_urls "
                     "to the product facts.yaml or project list.yaml. The downloader does not scrape "
@@ -221,6 +218,20 @@ def main() -> int:
             else:
                 log.info("No image_urls configured for %s; keeping %s existing valid images",
                          asin, len(exact))
+
+        # A configured URL list is not proof that usable assets exist. Re-scan the
+        # destination after downloads so all-rejected/all-duplicate-without-files
+        # cases cannot pass the image gate.
+        exact, _ = existing_hashes(assets)
+        item["existing_valid_images"] = len(exact)
+        report["products"].append(item)
+        if not exact:
+            report["missing_assets"].append(asin)
+            log.error(
+                "No valid images remain for %s after processing %s configured URLs "
+                "(%s rejected, %s duplicates).",
+                asin, len(urls), len(item["rejected"]), len(item["duplicates"]),
+            )
     report_path = PROJECTS / args.project / "image-download-report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     saved = sum(len(x["saved"]) for x in report["products"])
