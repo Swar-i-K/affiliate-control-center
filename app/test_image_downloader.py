@@ -51,6 +51,7 @@ class ImageDownloaderTests(unittest.TestCase):
                  patch.object(downloader.time, "sleep"):
                 result = downloader.download_asin("TESTIMAGE02", urls)
             self.assertEqual(len(result["saved"]), 27)
+            self.assertTrue(all(item["file"].startswith("TESTIMAGE02/assets/") for item in result["saved"]))
             self.assertEqual(result["rejected"], [])
             self.assertEqual(len(list((root / "TESTIMAGE02" / "assets").glob("product-image-*.jpg"))), 27)
 
