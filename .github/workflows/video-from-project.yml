@@ -45,6 +45,13 @@ jobs:
         with:
           lfs: true
 
+      # workflow_dispatch can start from an older queued commit. Refresh the
+      # branch before reading project facts so the downloader sees current URLs.
+      - name: Sync latest project configuration
+        run: |
+          git fetch origin "$GITHUB_REF_NAME"
+          git merge --ff-only "origin/$GITHUB_REF_NAME"
+
       - name: Validate project name
         env:
           PROJECT: ${{ inputs.project }}
