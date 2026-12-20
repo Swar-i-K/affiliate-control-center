@@ -52,6 +52,31 @@ class ImageDownloaderTests(unittest.TestCase):
             self.assertEqual(report["missing_assets"], ["TESTIMAGE03"])
             self.assertEqual(report["products"][0]["configured_urls"], 0)
 
+    def test_main_fails_when_all_configured_images_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project = root / "Fabric-Shavers"
+            project.mkdir()
+            product = root / "TESTIMAGE04"
+            product.mkdir()
+            (project / "list.yaml").write_text(yaml.safe_dump({
+                "products": [{"id": "TESTIMAGE04"}]
+            }))
+            (product / "facts.yaml").write_text(yaml.safe_dump({
+                "asin": "TESTIMAGE04",
+                "image_urls": ["https://images.example/broken.jpg"],
+            }))
+            with patch.object(downloader, "PROJECTS", root), \\
+                 patch.object(downloader, "fetch_bytes", side_effect=ValueError("not a valid image")), \\
+                 patch("sys.argv", ["image_downloader", "--project", "Fabric-Shavers"]):
+                result = downloader.main()
+            self.assertEqual(result, 2)
+            report = yaml.safe_load((project / "image-download-report.json").read_text())
+            self.assertEqual(report["missing_assets"], ["TESTIMAGE04"])
+            self.assertEqual(report["products"][0]["configured_urls"], 1)
+            self.assertEqual(report["products"][0]["existing_valid_images"], 0)
+            self.assertEqual(len(report["products"][0]["rejected"]), 1)
+
     def test_download_asin_attempts_more_than_twenty_urls(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
