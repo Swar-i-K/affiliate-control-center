@@ -147,23 +147,59 @@ def extract_amazon_media(page_url: str, asin: str) -> tuple[list[str], list[str]
             target.append(url)
 
     for tag in soup.find_all(["img", "source", "video"]):
-        for attr in ("src", "data-src", "data-old-hires", "data-a-dynamic-image", "srcset"):
+        for attr in ("src", "data-src", "data-old-hires", "data-a-dynamic-image", "srcset", "data-video-url", "data-video-src"):
             value = tag.get(attr)
             if not value:
                 continue
+            is_video = (
+                tag.name == "video"
+                or (tag.name == "source" and "video" in (tag.get("type") or ""))
+                or attr in {"data-video-url", "data-video-src"}
+            )
             if attr == "srcset":
                 for candidate in value.split(","):
-                    add(images, candidate.strip().split(" ")[0])
+                    add(videos if is_video else images, candidate.strip().split(" ")[0], video=is_video)
             elif attr == "data-a-dynamic-image":
                 try:
                     for candidate in json.loads(value).keys():
                         add(images, candidate)
                 except (ValueError, TypeError):
                     pass
-            elif tag.name == "video" or (tag.name == "source" and "video" in (tag.get("type") or "")):
-                add(videos, value, video=True)
             else:
-                add(images, value)
+                add(videos if is_video else images, value, video=is_video)
+
+    # Structured product/video metadata is frequently embedded as JSON-LD.
+    for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
+        raw_json = script.string or script.get_text()
+        if not raw_json:
+            continue
+        try:
+            payload = json.loads(raw_json)
+        except (ValueError, TypeError):
+            continue
+
+        def walk_json(node):
+            if isinstance(node, dict):
+                for key, value in node.items():
+                    if key.lower() in {"contenturl", "embedurl", "content_url", "video"}:
+                        values = value if isinstance(value, list) else [value]
+                        for candidate in values:
+                            if isinstance(candidate, str):
+                                add(videos, candidate, video=True)
+                    elif key.lower() in {"image", "thumbnailurl", "thumbnail_url"}:
+                        values = value if isinstance(value, list) else [value]
+                        for candidate in values:
+                            if isinstance(candidate, str):
+                                add(images, candidate)
+                            elif isinstance(candidate, dict):
+                                walk_json(candidate)
+                    else:
+                        walk_json(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk_json(value)
+
+        walk_json(payload)
 
     for meta in soup.find_all("meta"):
         key = (meta.get("property") or meta.get("name") or "").lower()
