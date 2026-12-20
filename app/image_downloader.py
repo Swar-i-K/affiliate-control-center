@@ -5,7 +5,6 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 import requests, yaml
 from PIL import Image, ImageFile, UnidentifiedImageError
-from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = ROOT / "projects"
@@ -145,49 +144,6 @@ def collect(project: str) -> dict[str, list[str]]:
         result[asin] = list(dict.fromkeys(result[asin] + urls_from(facts.get("image_urls")) + inline))
     return result
 
-def discover_amazon_image_urls(asin: str) -> list[str]:
-    """Read image candidates exposed by the ASIN-matched Amazon listing."""
-    current = "https://www.amazon.com/dp/" + asin
-    headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9"}
-    with requests.Session() as session:
-        for _ in range(MAX_REDIRECTS + 1):
-            if not safe_url(current):
-                raise ValueError("Amazon listing redirect is not a public HTTP(S) address")
-            response = session.get(current, headers=headers, timeout=(10, 25), allow_redirects=False)
-            if response.is_redirect or response.is_permanent_redirect:
-                target = response.headers.get("Location")
-                response.close()
-                if not target:
-                    raise ValueError("Amazon listing redirect has no Location header")
-                current = urljoin(current, target)
-                continue
-            response.raise_for_status()
-            html = response.text
-            response.close()
-            break
-        else:
-            raise ValueError("Too many Amazon listing redirects")
-    soup = BeautifulSoup(html, "html.parser")
-    found = []
-    image = soup.select_one("#landingImage, #imgBlkFront, #main-image")
-    if image:
-        for attr in ("data-old-hires", "src"):
-            value = image.get(attr)
-            if value and value.startswith(("https://", "http://")):
-                found.append(value)
-        dynamic = image.get("data-a-dynamic-image")
-        if dynamic:
-            try:
-                found.extend(json.loads(dynamic).keys())
-            except (TypeError, ValueError):
-                pass
-    for node in soup.select("[data-a-dynamic-image]"):
-        try:
-            found.extend(json.loads(node.get("data-a-dynamic-image") or "{}").keys())
-        except (TypeError, ValueError):
-            continue
-    return list(dict.fromkeys(x for x in found if isinstance(x, str) and x.startswith("https://")))
-
 def hamming(a: int, b: int) -> int:
     return (a ^ b).bit_count()
 
@@ -244,24 +200,27 @@ def main() -> int:
     for asin, urls in mapping.items():
         if not asin.replace("-", "").replace("_", "").isalnum():
             raise SystemExit(f"Unsafe product folder ID: {asin!r}")
-        if not urls:
-            try:
-                urls = discover_amazon_image_urls(asin)
-                log.info("Discovered %s Amazon listing image candidates for %s", len(urls), asin)
-            except (requests.RequestException, ValueError, OSError) as exc:
-                log.warning("Amazon image discovery failed for %s: %s", asin, exc)
-                report["products"].append({"asin": asin, "saved": [], "duplicates": [], "rejected": [{"url": "https://www.amazon.com/dp/" + asin, "reason": "listing discovery failed: " + str(exc)}]})
-                continue
-        if not urls:
-            report["missing_assets"].append(asin)
-            report["products"].append({"asin": asin, "saved": [], "duplicates": [], "rejected": [{"url": "https://www.amazon.com/dp/" + asin, "reason": "Amazon listing exposed no usable image URLs"}]})
-            log.error("No downloadable product images found for %s", asin)
-            continue
-        product_report = download_asin(asin, urls)
-        report["products"].append(product_report)
-        assets = PROJECTS / asin / "assets"
-        if not existing_hashes(assets)[0]:
-            report["missing_assets"].append(asin)
+        if urls:
+            item = download_asin(asin, urls)
+            item["configured_urls"] = len(urls)
+            report["products"].append(item)
+        else:
+            assets = PROJECTS / asin / "assets"
+            exact, _ = existing_hashes(assets)
+            item = {"asin": asin, "configured_urls": 0, "saved": [], "duplicates": [],
+                    "rejected": [], "existing_valid_images": len(exact)}
+            report["products"].append(item)
+            if not exact:
+                report["missing_assets"].append(asin)
+                log.error(
+                    "No image URLs or usable existing images for %s. Add rights-cleared image_urls "
+                    "to the product facts.yaml or project list.yaml. The downloader does not scrape "
+                    "Amazon listing images.",
+                    asin,
+                )
+            else:
+                log.info("No image_urls configured for %s; keeping %s existing valid images",
+                         asin, len(exact))
     report_path = PROJECTS / args.project / "image-download-report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     saved = sum(len(x["saved"]) for x in report["products"])
