@@ -1,6 +1,7 @@
 """Download and validate image_urls from project YAML into per-ASIN assets folders."""
 from __future__ import annotations
 import argparse, hashlib, io, ipaddress, json, logging, socket, time
+from app.amazon_media import collect_amazon_product_urls, download_product_videos, extract_amazon_media
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 import requests, yaml
@@ -196,11 +197,23 @@ def main() -> int:
     if not args.project.replace("-", "").replace("_", "").isalnum():
         parser.error("Invalid project name")
     mapping = collect(args.project)
+    product_pages = collect_amazon_product_urls(args.project, PROJECTS)
     report = {"project": args.project, "products": [], "missing_assets": []}
     for asin, urls in mapping.items():
         if not asin.replace("-", "").replace("_", "").isalnum():
             raise SystemExit(f"Unsafe product folder ID: {asin!r}")
         assets = PROJECTS / asin / "assets"
+        video_report = {"saved": [], "duplicates": [], "rejected": []}
+        page_urls = product_pages.get(asin, [])
+        for page_url in page_urls:
+            try:
+                page_images, page_videos = extract_amazon_media(page_url, asin)
+                urls = list(dict.fromkeys(urls + page_images))
+                video_result = download_product_videos(asin, page_videos, PROJECTS)
+                for key in video_report:
+                    video_report[key].extend(video_result[key])
+            except Exception as exc:
+                video_report["rejected"].append({"url": page_url, "reason": f"Amazon page inspection failed: {exc}"})
         if urls:
             item = download_asin(asin, urls)
             item["configured_urls"] = len(urls)
@@ -208,6 +221,7 @@ def main() -> int:
             exact, _ = existing_hashes(assets)
             item = {"asin": asin, "configured_urls": 0, "saved": [], "duplicates": [],
                     "rejected": [], "existing_valid_images": len(exact)}
+        item["amazon_product_pages_inspected"] = len(page_urls)
             if not exact:
                 log.error(
                     "No image URLs or usable existing images for %s. Add rights-cleared image_urls "
@@ -224,6 +238,7 @@ def main() -> int:
         # cases cannot pass the image gate.
         exact, _ = existing_hashes(assets)
         item["existing_valid_images"] = len(exact)
+        item["videos"] = video_report
         report["products"].append(item)
         if not exact:
             report["missing_assets"].append(asin)
