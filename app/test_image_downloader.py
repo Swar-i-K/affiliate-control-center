@@ -39,21 +39,23 @@ class ImageDownloaderTests(unittest.TestCase):
     def test_download_asin_attempts_more_than_twenty_urls(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            projects = root / "projects"
+            projects.mkdir()
             urls = [f"https://images.example/{i}.jpg" for i in range(27)]
 
             def fake_inspect(data):
                 digest = hashlib.sha256(data).digest()
                 return digest.hex(), int.from_bytes(digest[:8], "big"), b"jpeg-test", 1200
 
-            with patch.object(downloader, "PROJECTS", root), \
+            with patch.object(downloader, "PROJECTS", projects), \
                  patch.object(downloader, "fetch_bytes", side_effect=lambda url: (url.encode(), url)), \
                  patch.object(downloader, "inspect_image", side_effect=fake_inspect), \
                  patch.object(downloader.time, "sleep"):
                 result = downloader.download_asin("TESTIMAGE02", urls)
             self.assertEqual(len(result["saved"]), 27)
-            self.assertTrue(all(item["file"].startswith("TESTIMAGE02/assets/") for item in result["saved"]))
+            self.assertTrue(all(item["file"].startswith("projects/TESTIMAGE02/assets/") for item in result["saved"]))
             self.assertEqual(result["rejected"], [])
-            self.assertEqual(len(list((root / "TESTIMAGE02" / "assets").glob("product-image-*.jpg"))), 27)
+            self.assertEqual(len(list((projects / "TESTIMAGE02" / "assets").glob("product-image-*.jpg"))), 27)
 
 
 if __name__ == "__main__":
