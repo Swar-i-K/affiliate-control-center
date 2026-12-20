@@ -36,6 +36,22 @@ class ImageDownloaderTests(unittest.TestCase):
             self.assertEqual(len(collected[asin]), 36)
             self.assertEqual(set(collected[asin]), set(inline + mapped + facts))
 
+    def test_main_fails_with_actionable_report_when_no_images_exist(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project = root / "Fabric-Shavers"
+            project.mkdir()
+            (project / "list.yaml").write_text(yaml.safe_dump({
+                "products": [{"id": "TESTIMAGE03"}]
+            }))
+            with patch.object(downloader, "PROJECTS", root), \
+                 patch("sys.argv", ["image_downloader", "--project", "Fabric-Shavers"]):
+                result = downloader.main()
+            self.assertEqual(result, 2)
+            report = yaml.safe_load((project / "image-download-report.json").read_text())
+            self.assertEqual(report["missing_assets"], ["TESTIMAGE03"])
+            self.assertEqual(report["products"][0]["configured_urls"], 0)
+
     def test_download_asin_attempts_more_than_twenty_urls(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
