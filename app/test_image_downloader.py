@@ -66,9 +66,7 @@ class ImageDownloaderTests(unittest.TestCase):
                 "asin": "TESTIMAGE04",
                 "image_urls": ["https://images.example/broken.jpg"],
             }))
-            with patch.object(downloader, "PROJECTS", root), \\
-                 patch.object(downloader, "fetch_bytes", side_effect=ValueError("not a valid image")), \\
-                 patch("sys.argv", ["image_downloader", "--project", "Fabric-Shavers"]):
+            with patch.object(downloader, "PROJECTS", root), patch.object(downloader, "fetch_bytes", side_effect=ValueError("not a valid image")), patch("sys.argv", ["image_downloader", "--project", "Fabric-Shavers"]):
                 result = downloader.main()
             self.assertEqual(result, 2)
             report = yaml.safe_load((project / "image-download-report.json").read_text())
