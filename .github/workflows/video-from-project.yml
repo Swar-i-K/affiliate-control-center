@@ -81,7 +81,7 @@ jobs:
       - name: Run YouTube SEO and image downloader unit tests
         run: python -m unittest app.test_youtube_seo app.test_image_downloader app.test_amazon_media -v
 
-      - name: Download, validate and deduplicate product images
+      - name: Inspect Amazon product pages; download, validate and deduplicate product images and videos
         env:
           PROJECT: ${{ inputs.project }}
         run: python -m app.image_downloader --project "$PROJECT"
@@ -96,7 +96,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new image files or report changes to persist."
           else
-            git commit -m "Save validated product images for $PROJECT"
+            git commit -m "Save validated Amazon product media for $PROJECT"
             git pull --rebase origin "$GITHUB_REF_NAME"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
