@@ -79,7 +79,7 @@ jobs:
           python -c "from PIL import Image; import yaml, requests; print('Image downloader dependencies ready')"
 
       - name: Run YouTube SEO and image downloader unit tests
-        run: python -m unittest app.test_youtube_seo app.test_image_downloader -v
+        run: python -m unittest app.test_youtube_seo app.test_image_downloader app.test_amazon_media -v
 
       - name: Download, validate and deduplicate product images
         env:
