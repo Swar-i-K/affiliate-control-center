@@ -181,7 +181,7 @@ def download_asin(asin: str, urls: list[str]) -> dict:
             target.write_bytes(jpeg)
             exact.add(sha)
             perceptual.append(phash)
-            report["saved"].append({"file": str(target.relative_to(ROOT)), "source_url": url, "final_url": final_url, "sha256": sha, "width": width})
+            report["saved"].append({"file": str(target.relative_to(PROJECTS.parent)), "source_url": url, "final_url": final_url, "sha256": sha, "width": width})
             log.info("Saved %s", target)
             time.sleep(0.1)
         except (requests.RequestException, ValueError, OSError, UnidentifiedImageError) as exc:
