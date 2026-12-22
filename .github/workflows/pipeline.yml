@@ -34,13 +34,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core git-lfs
           pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
       - name: Install each existing agent's dependencies
         run: |
           for d in engines/research engines/keyword engines/seo engines/video; do
             if [ -f "$d/requirements.txt" ]; then pip install -r "$d/requirements.txt"; fi
           done
-      - name: Run YouTube SEO unit tests
-        run: python -m unittest app.test_youtube_seo -v
+      - name: Run scraper and YouTube SEO unit tests
+        run: python -m unittest app.test_web_search app.test_youtube_seo -v
       - name: Run current stage
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -60,6 +61,7 @@ jobs:
           ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          WEB_RENDER_JS: 'true'
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YOUTUBE_SEO_MODEL: llama-3.3-70b-versatile
           # Inputs go through env vars (never interpolated into the shell script) to avoid injection.
