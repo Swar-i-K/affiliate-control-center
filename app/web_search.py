@@ -230,6 +230,13 @@ def _fetch_playwright(url: str) -> dict:
         browser = p.chromium.launch(headless=True)
         try:
             page = browser.new_page(user_agent=USER_AGENT)
+            def guard_route(route):
+                try:
+                    _check_public(route.request.url)
+                    route.continue_()
+                except Exception:
+                    route.abort()
+            page.route("**/*", guard_route)
             response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
             if response is None:
                 raise RuntimeError("The browser did not receive a page response")
@@ -283,6 +290,22 @@ def extract_product(url: str, render_js: bool | None = None) -> dict:
     }
 
 
+
+def research(query: str, count: int = 8, fetch_top: int = 3) -> dict:
+    """Search and fetch a small, bounded set of public source pages for a research brief."""
+    hits = search(query, count)
+    pages = []
+    for hit in hits:
+        url = hit.get("url", "")
+        if not url.startswith(("https://", "http://")) or len(pages) >= max(0, min(fetch_top, 5)):
+            continue
+        try:
+            pages.append(fetch(url))
+        except Exception as exc:
+            pages.append({"url": url, "extraction_status": "failed", "error": str(exc)})
+    return {"query": query, "search_results": hits, "fetched_sources": pages}
+
+
 if __name__ == "__main__":
     import argparse
     import json as _json
@@ -290,11 +313,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Free web search and product-page extraction")
     parser.add_argument("--query", help="Search the public web")
     parser.add_argument("--url", help="Fetch a public page")
+    parser.add_argument("--research", action="store_true", help="Search and fetch a bounded set of source pages")
     parser.add_argument("--extract-product", action="store_true", help="Extract product metadata and image candidates")
     parser.add_argument("--render-js", action="store_true", help="Use Playwright when the static page is sparse")
     parser.add_argument("--count", type=int, default=8)
     args = parser.parse_args()
-    if args.query:
+    if args.query and args.research:
+        output = research(args.query, args.count)
+    elif args.query:
         output = search(args.query, args.count)
     elif args.url and args.extract_product:
         output = extract_product(args.url, render_js=args.render_js)
