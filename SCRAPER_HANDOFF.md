@@ -1,6 +1,6 @@
-# TinyFish → Affiliate Control Center handoff
+# Free Research Engine → Affiliate Control Center handoff
 
-Use this handoff from the separate ChatGPT account that has TinyFish and GitHub connected. The scraper account should research and commit project files to this repository. It should never receive or request GitHub Actions secrets.
+Use the research engine built into this repository and GitHub Actions. No TinyFish account or paid scraping API is required. The engine runs in the cloud; it can search public pages, extract structured product metadata and image candidates, and prepare research outputs. It should never receive or request GitHub Actions secrets.
 
 ## Supported video types
 
@@ -92,7 +92,7 @@ sources:
 
 ## Research and accuracy rules
 
-1. Use TinyFish for permitted research and page inspection. Respect site terms, rate limits, robots rules, and access controls. Never bypass CAPTCHA, login restrictions, paywalls, or anti-bot protections.
+1. Use the built-in `app.web_search` engine from GitHub Actions for permitted public research. It uses DuckDuckGo HTML by default, optional Brave Search if configured, guarded HTTP extraction, and Playwright only when enabled for sparse JavaScript pages. Respect site terms, rate limits, robots rules, and access controls. Never bypass CAPTCHA, login restrictions, paywalls, or anti-bot protections.
 2. Verify the exact product identity and ASIN. Do not substitute a similar product or infer an ASIN from a search snippet.
 3. Preserve source URLs for every material claim. Separate manufacturer claims from independently verified specifications.
 4. Never invent sales volume, search volume, review sentiment, product testing, or hands-on experience. Mark unavailable or uncertain fields as unknown.
@@ -103,7 +103,18 @@ sources:
 9. Keep product labels and `best_for` descriptions factual and specific. Do not claim a product was tested or is objectively best unless supported by real testing.
 10. Do not overwrite unrelated projects or existing user edits. Use a new project folder name for a new video.
 
-## After the scraper commits
+## Run the free research engine in GitHub Actions
+
+The engine can be invoked from a workflow step or a cloud runner command:
+
+```bash
+python -m app.web_search --query "product category buying guide"
+python -m app.web_search --url "https://www.amazon.com/dp/ASIN" --extract-product --render-js
+```
+
+Search results and product-page extraction are evidence-gathering inputs, not verified facts. Check the returned source URL, exact ASIN, product identity, image URL availability and reuse rights before adding facts to a project. If a marketplace blocks access, the engine reports the failure; it does not try to evade it.
+
+## After the research output is committed
 
 1. Open this repository's **Actions** tab.
 2. Select **Generate Video from Project**.
