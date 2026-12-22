@@ -202,7 +202,7 @@ def main():
         if s["sources"] in ("aliexpress", "both"):
             (OUT / "aliexpress_status.md").write_text(
                 "AliExpress research adapter is not yet live-connected. Supply an approved AliExpress Affiliate API app/credentials and confirm its API product-search response schema before enabling automated product discovery. The video agent already accepts supplied AliExpress project facts/media.")
-        detail = "Research outputs are under engines/research/output/ and output/aliexpress_status.md"
+        detail = "Research outputs are under engines/research/output/, output/web_research.json, and output/aliexpress_status.md"
     elif stage == "keyword_research":
         run([sys.executable, "main.py"], keyword, env | {"KEYWORD_NICHE": niche, "KEYWORD_SEEDS": niche})
         detail = "Keyword plan is under engines/keyword/output/"
