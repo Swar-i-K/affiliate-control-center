@@ -7,7 +7,20 @@
       "duplicates": [
         "https://m.media-amazon.com/images/I/81mP2pftHML._AC_SL1500_.jpg"
       ],
-      "rejected": []
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": [
+          {
+            "url": "https://www.amazon.com/dp/B0DGXD6WVW",
+            "reason": "Amazon page inspection failed: 503 Server Error: Service Unavailable for url: https://www.amazon.com/dp/B0DGXD6WVW"
+          }
+        ]
+      }
     },
     {
       "asin": "B0HFT42P7X",
@@ -15,7 +28,20 @@
       "duplicates": [
         "https://images.squarespace-cdn.com/content/v1/55c41255e4b0700d65dd29ca/668a0b90-d709-411e-8998-5f0b644db692/vivlux-hatch-alarm-clock-dupe-amazon.png?format=1500w"
       ],
-      "rejected": []
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": [
+          {
+            "url": "https://www.amazon.com/dp/B0HFT42P7X",
+            "reason": "Amazon page inspection failed: 503 Server Error: Service Unavailable for url: https://www.amazon.com/dp/B0HFT42P7X"
+          }
+        ]
+      }
     },
     {
       "asin": "B0FRPDXJYC",
@@ -23,7 +49,20 @@
       "duplicates": [
         "https://assets.aboutamazon.com/dims4/default/2dfd531/2147483647/strip/true/crop/2000x1126+0+0/resize/1320x743!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F55%2Fe2%2F887d99e84bb6b250e22ca74534b1%2Fechotime-lifestyle-hero-amazonnews-ck102526.png"
       ],
-      "rejected": []
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": [
+          {
+            "url": "https://www.amazon.com/dp/B0FRPDXJYC",
+            "reason": "Amazon page inspection failed: 503 Server Error: Service Unavailable for url: https://www.amazon.com/dp/B0FRPDXJYC"
+          }
+        ]
+      }
     },
     {
       "asin": "B0BZW7WY5M",
@@ -31,7 +70,20 @@
       "duplicates": [
         "https://m.media-amazon.com/images/I/31Iqmf4DppL.jpg"
       ],
-      "rejected": []
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": [
+          {
+            "url": "https://www.amazon.com/dp/B0BZW7WY5M",
+            "reason": "Amazon page inspection failed: 503 Server Error: Service Unavailable for url: https://www.amazon.com/dp/B0BZW7WY5M"
+          }
+        ]
+      }
     },
     {
       "asin": "B081CHLF46",
@@ -39,7 +91,20 @@
       "duplicates": [
         "https://m.media-amazon.com/images/I/61Hx5h-nysL.jpg"
       ],
-      "rejected": []
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": [
+          {
+            "url": "https://www.amazon.com/dp/B081CHLF46",
+            "reason": "Amazon page inspection failed: 503 Server Error: Service Unavailable for url: https://www.amazon.com/dp/B081CHLF46"
+          }
+        ]
+      }
     },
     {
       "asin": "B0D5MG7K8R",
@@ -47,7 +112,16 @@
       "duplicates": [
         "https://m.media-amazon.com/images/I/71fszPLi8kL.jpg"
       ],
-      "rejected": []
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": []
+      }
     }
-  ]
+  ],
+  "missing_assets": []
 }
