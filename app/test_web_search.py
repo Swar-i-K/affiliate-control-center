@@ -23,6 +23,18 @@ class WebSearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             web_search._check_public("http://localhost/admin")
 
+
+    def test_product_jsonld_and_image_metadata_are_extracted(self):
+        html = """<html><head><title>Listing</title>
+        <script type="application/ld+json">
+        {"@type":"Product","name":"Sample Lamp","brand":{"@type":"Brand","name":"Sample"},"image":["https://cdn.example/item.jpg"],"description":"A test product"}
+        </script></head><body></body></html>"""
+        from bs4 import BeautifulSoup
+        data = web_search._page_metadata(BeautifulSoup(html, "html.parser"))
+        self.assertEqual(data["product_name"], "Sample Lamp")
+        self.assertEqual(data["brand"], "Sample")
+        self.assertIn("https://cdn.example/item.jpg", data["image_urls"])
+
     @patch("app.web_search._fetch_static")
     def test_js_render_is_only_attempted_for_sparse_pages(self, fetch_static):
         fetch_static.return_value = {"url": "https://example.com", "status": 200,
