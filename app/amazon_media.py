@@ -134,7 +134,7 @@ def extract_amazon_media(page_url: str, asin: str) -> tuple[list[str], list[str]
     def add(target: list[str], raw: str | None, video: bool = False) -> None:
         if not raw:
             return
-        raw = raw.strip().replace("\\/", "/").replace("&amp;", "&").strip("\\"' ")
+        raw = raw.strip().replace("\\/", "/").replace("&amp;", "&").strip("\\\"' ")
         if raw.startswith("//"):
             raw = "https:" + raw
         url = urljoin(page_url, raw)
