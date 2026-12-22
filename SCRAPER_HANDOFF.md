@@ -108,7 +108,7 @@ sources:
 The engine can be invoked from a workflow step or a cloud runner command:
 
 ```bash
-python -m app.web_search --query "product category buying guide"
+python -m app.web_search --query "product category buying guide" --research
 python -m app.web_search --url "https://www.amazon.com/dp/ASIN" --extract-product --render-js
 ```
 
