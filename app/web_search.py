@@ -8,6 +8,7 @@ This is a polite public-page extractor, not an anti-bot bypass or authenticated 
 from __future__ import annotations
 
 import ipaddress
+import json
 import os
 import re
 import socket
@@ -38,6 +39,73 @@ def _check_public(url: str) -> None:
         if not ip.is_global:
             raise ValueError("Refusing to fetch a non-public address")
 
+
+
+def _product_jsonld(soup: BeautifulSoup) -> dict:
+    """Find Product JSON-LD without assuming a single schema layout."""
+    def walk(value):
+        if isinstance(value, list):
+            for child in value:
+                yield from walk(child)
+        elif isinstance(value, dict):
+            kind = value.get("@type", [])
+            kinds = kind if isinstance(kind, list) else [kind]
+            if any(str(k).lower() == "product" for k in kinds):
+                yield value
+            for key in ("@graph", "mainEntity", "itemListElement"):
+                if key in value:
+                    yield from walk(value[key])
+    for node in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(node.string or node.get_text())
+        except (json.JSONDecodeError, TypeError):
+            continue
+        for product in walk(data):
+            brand = product.get("brand", {})
+            if isinstance(brand, dict):
+                brand = brand.get("name", "")
+            images = product.get("image", [])
+            if isinstance(images, str):
+                images = [images]
+            return {
+                "product_name": product.get("name", ""),
+                "brand": brand or "",
+                "description": product.get("description", ""),
+                "image_urls": images if isinstance(images, list) else [],
+                "sku": product.get("sku", ""),
+                "gtin": product.get("gtin13") or product.get("gtin") or "",
+            }
+    return {}
+
+
+def _page_metadata(soup: BeautifulSoup) -> dict:
+    def meta(*names):
+        for name in names:
+            node = soup.find("meta", attrs={"property": name}) or soup.find("meta", attrs={"name": name})
+            if node and node.get("content"):
+                return node["content"].strip()
+        return ""
+    product = _product_jsonld(soup)
+    images = list(product.get("image_urls", []))
+    for value in (meta("og:image", "twitter:image"),):
+        if value:
+            images.append(value)
+    for img in soup.select("#landingImage, #imgTagWrapperId img, img[data-old-hires]"):
+        value = img.get("data-old-hires") or img.get("src")
+        if value:
+            images.append(value)
+    for img in soup.select("[data-a-dynamic-image]"):
+        raw = img.get("data-a-dynamic-image", "")
+        try:
+            images.extend(json.loads(raw).keys())
+        except (json.JSONDecodeError, TypeError):
+            pass
+    product["image_urls"] = list(dict.fromkeys(
+        url for url in images if isinstance(url, str) and url.startswith(("https://", "http://"))
+    ))[:20]
+    product["meta_title"] = meta("og:title", "twitter:title")
+    product["meta_description"] = meta("og:description", "description")
+    return product
 
 def _clean_text(soup: BeautifulSoup) -> str:
     for node in soup(["script", "style", "noscript", "svg", "nav", "footer", "header"]):
@@ -143,8 +211,10 @@ def _fetch_static(url: str) -> dict:
         html = body.decode(encoding, errors="replace")
         soup = BeautifulSoup(html, "html.parser")
         title = soup.title.get_text(" ", strip=True) if soup.title else ""
+        metadata = _page_metadata(soup)
         return {"url": current, "status": response.status_code,
-                "title": title, "text": _clean_text(soup), "rendered": False}
+                "title": title, "text": _clean_text(soup), "rendered": False,
+                "product": metadata}
     finally:
         response.close()
 
@@ -171,8 +241,10 @@ def _fetch_playwright(url: str) -> dict:
             html = page.content()
             soup = BeautifulSoup(html, "html.parser")
             title = soup.title.get_text(" ", strip=True) if soup.title else ""
+            metadata = _page_metadata(soup)
             return {"url": final_url, "status": response.status,
-                    "title": title, "text": _clean_text(soup), "rendered": True}
+                    "title": title, "text": _clean_text(soup), "rendered": True,
+                    "product": metadata}
         finally:
             browser.close()
 
@@ -188,3 +260,24 @@ def fetch(url: str, render_js: bool | None = None) -> dict:
             result["render_warning"] = str(exc)
     result["fetched_at"] = int(time.time())
     return result
+
+def extract_product(url: str, render_js: bool | None = None) -> dict:
+    """Extract evidence-backed product identity and image candidates from a public product page."""
+    result = fetch(url, render_js=render_js)
+    product = result.get("product") or {}
+    asin_match = re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?]|$)", result["url"], re.I)
+    name = product.get("product_name") or product.get("meta_title") or result.get("title", "")
+    description = product.get("description") or product.get("meta_description", "")
+    status = "needs_review" if not name or result.get("status", 500) >= 400 else "extracted"
+    return {
+        "asin": asin_match.group(1).upper() if asin_match else "",
+        "product_name": name,
+        "brand": product.get("brand", ""),
+        "description": description,
+        "image_urls": product.get("image_urls", []),
+        "source_url": result["url"],
+        "http_status": result.get("status"),
+        "rendered": result.get("rendered", False),
+        "extraction_status": status,
+        "evidence_note": "Page metadata/schema extraction only; verify claims against the cited source before publishing.",
+    }
