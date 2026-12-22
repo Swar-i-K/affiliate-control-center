@@ -13,6 +13,6 @@
 - AliExpress live product research is not implemented because the exact approved API credentials and response schema are not supplied. The video agent can already consume manually supplied AliExpress product facts/assets.
 - Telegram approval callback/poller needs a live bot token and GitHub PAT test. Polling is scheduled every five minutes, not instant.
 - The current release is an integration starter, not production-certified. It supports stage-by-stage Actions dispatch and Telegram approve/reject/automatic callbacks. Use the GitHub web editor to edit project files; Telegram is the approval channel, not a full file editor.
-- Niche discovery uses Brave Search when `BRAVE_SEARCH_API_KEY` is configured; this is search/fetch extraction, not a full TinyFish visual browser/perception/action system.
+- Niche and product-stage web research uses the built-in free-first DuckDuckGo HTML search and guarded page extraction. Brave Search is optional when `BRAVE_SEARCH_API_KEY` is configured. Playwright provides a JavaScript rendering fallback, not a full interactive visual agent. It does not sign in, solve CAPTCHAs, bypass bot controls, or guarantee access to marketplace pages.
 - `facts.yaml` creation requires mapping the research agent's exported skeleton into the selected video project and human-supplied notes. This mapping should be validated against the actual current output tree before enabling unattended rendering.
 - No real render, live marketplace API call, or live Telegram callback has been verified.
