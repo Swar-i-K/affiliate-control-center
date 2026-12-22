@@ -281,3 +281,25 @@ def extract_product(url: str, render_js: bool | None = None) -> dict:
         "extraction_status": status,
         "evidence_note": "Page metadata/schema extraction only; verify claims against the cited source before publishing.",
     }
+
+
+if __name__ == "__main__":
+    import argparse
+    import json as _json
+
+    parser = argparse.ArgumentParser(description="Free web search and product-page extraction")
+    parser.add_argument("--query", help="Search the public web")
+    parser.add_argument("--url", help="Fetch a public page")
+    parser.add_argument("--extract-product", action="store_true", help="Extract product metadata and image candidates")
+    parser.add_argument("--render-js", action="store_true", help="Use Playwright when the static page is sparse")
+    parser.add_argument("--count", type=int, default=8)
+    args = parser.parse_args()
+    if args.query:
+        output = search(args.query, args.count)
+    elif args.url and args.extract_product:
+        output = extract_product(args.url, render_js=args.render_js)
+    elif args.url:
+        output = fetch(args.url, render_js=args.render_js)
+    else:
+        parser.error("Provide --query or --url")
+    print(_json.dumps(output, ensure_ascii=False, indent=2))
