@@ -1,0 +1,23 @@
+name: Research Engine CI
+on:
+  push:
+    branches: [main, "migration/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run unit tests
+        run: python -m unittest app.test_web_search app.test_amazon_media app.test_image_downloader app.test_youtube_seo -v
+      - name: Compile Python modules
+        run: python -m compileall -q app

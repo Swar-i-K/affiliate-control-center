@@ -183,12 +183,26 @@ def main():
                   "Pick a niche, then rerun with stage=resume and niche=<niche>; do not approve this step without one."
                   if not niche else "Niche discovery report: output/niche_discovery.json")
     elif stage == "product_research":
+        # Free public-web evidence runs alongside the existing Amazon research agent.
+        # It is supplemental: ASIN identity and product claims still need source verification.
+        from app.web_search import research as web_research
+        web_queries = [
+            f"{niche} products buying guide key features",
+            f"{niche} common buyer problems alternatives product comparison",
+        ]
+        web_reports = []
+        for query in web_queries:
+            try:
+                web_reports.append(web_research(query, count=6, fetch_top=3))
+            except Exception as exc:
+                web_reports.append({"query": query, "status": "failed", "error": str(exc)})
+        (OUT / "web_research.json").write_text(json.dumps(web_reports, ensure_ascii=False, indent=2))
         if s["sources"] in ("amazon", "both"):
             run([sys.executable, "main.py"], research, env | {"RESEARCH_NICHE": niche, "RESEARCH_QUESTION": niche})
         if s["sources"] in ("aliexpress", "both"):
             (OUT / "aliexpress_status.md").write_text(
                 "AliExpress research adapter is not yet live-connected. Supply an approved AliExpress Affiliate API app/credentials and confirm its API product-search response schema before enabling automated product discovery. The video agent already accepts supplied AliExpress project facts/media.")
-        detail = "Research outputs are under engines/research/output/ and output/aliexpress_status.md"
+        detail = "Research outputs are under engines/research/output/, output/web_research.json, and output/aliexpress_status.md"
     elif stage == "keyword_research":
         run([sys.executable, "main.py"], keyword, env | {"KEYWORD_NICHE": niche, "KEYWORD_SEEDS": niche})
         detail = "Keyword plan is under engines/keyword/output/"
