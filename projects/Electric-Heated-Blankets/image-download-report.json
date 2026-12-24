@@ -1,0 +1,116 @@
+{
+  "project": "Electric-Heated-Blankets",
+  "products": [
+    {
+      "asin": "B0H4QH6TYG",
+      "saved": [
+        {
+          "file": "projects/B0H4QH6TYG/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/81x+nPE5UFL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/81x+nPE5UFL._AC_SL1500_.jpg",
+          "sha256": "abce6db2a364134abebfed0f002fa8463436fc0e2ae1ff4e4000c2b09d31d7ac",
+          "width": 1500
+        }
+      ],
+      "duplicates": [],
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": []
+      }
+    },
+    {
+      "asin": "B0FKTBKXTK",
+      "saved": [
+        {
+          "file": "projects/B0FKTBKXTK/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71LaIopwU2L._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71LaIopwU2L._AC_SL1500_.jpg",
+          "sha256": "10cc74721d6871bd2b13930a3d54b5c75e350282d29477c9e3b8311afb1074e4",
+          "width": 1500
+        }
+      ],
+      "duplicates": [],
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": []
+      }
+    },
+    {
+      "asin": "B0B28VJGS2",
+      "saved": [
+        {
+          "file": "projects/B0B28VJGS2/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71BOKvBMHIL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71BOKvBMHIL._AC_SL1500_.jpg",
+          "sha256": "2dc3bf7c851abaeb46da89cdfb6bb32dcd8321234b27b73a6809e3d74047eec2",
+          "width": 1409
+        }
+      ],
+      "duplicates": [],
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": []
+      }
+    },
+    {
+      "asin": "B0CZDSHMSB",
+      "saved": [
+        {
+          "file": "projects/B0CZDSHMSB/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/81fNFQMt5YL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/81fNFQMt5YL._AC_SL1500_.jpg",
+          "sha256": "4bcf36a77ae51e6a7493ba5dfebf1078634ade9d096212e3a2d577d964ad5792",
+          "width": 1500
+        }
+      ],
+      "duplicates": [],
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": []
+      }
+    },
+    {
+      "asin": "B0H45XKX3Y",
+      "saved": [
+        {
+          "file": "projects/B0H45XKX3Y/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71zwP0BBVHL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71zwP0BBVHL._AC_SL1500_.jpg",
+          "sha256": "1d1d1c8ccf936613fdb65ced8e41e3b5d228a85003d73b29a74f0a27d91da3e5",
+          "width": 1476
+        }
+      ],
+      "duplicates": [],
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": []
+      }
+    }
+  ],
+  "missing_assets": []
+}
