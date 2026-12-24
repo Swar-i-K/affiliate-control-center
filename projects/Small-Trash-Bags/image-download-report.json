@@ -1,0 +1,1009 @@
+{
+  "project": "Small-Trash-Bags",
+  "products": [
+    {
+      "asin": "B07Q5VHD6V",
+      "saved": [
+        {
+          "file": "projects/B07Q5VHD6V/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71nYLHAPsLL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71nYLHAPsLL._AC_SL1500_.jpg",
+          "sha256": "73052c5056ed6ebd00712368c54e20e431fff06ac0928b9169ad17c5f9295add",
+          "width": 761
+        }
+      ],
+      "duplicates": [],
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": []
+      }
+    },
+    {
+      "asin": "B0C3WTYZ3G",
+      "saved": [
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/81fGRLBLTmL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/81fGRLBLTmL._AC_SL1500_.jpg",
+          "sha256": "7216e3e693a0a1df5a0bd2739f2b6a71eae20d83d5970bb6faeac240d45f1c37",
+          "width": 1074
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-02.jpg",
+          "source_url": "https://m.media-amazon.com/images/G/01/marketing/prime/2022PrimeBrand/Logos/Prime_Logo_RGB_Prime_Blue_MASTER._CB542735979_.png",
+          "final_url": "https://m.media-amazon.com/images/G/01/marketing/prime/2022PrimeBrand/Logos/Prime_Logo_RGB_Prime_Blue_MASTER._CB542735979_.png",
+          "sha256": "0d319bf7425072bad431fd891c02ec8c9f954aa1a9a2e0a230a9049c3ed38105",
+          "width": 4454
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-03.jpg",
+          "source_url": "https://m.media-amazon.com/images/G/02/tasc/sns/sns-cart-icon-1.png",
+          "final_url": "https://m.media-amazon.com/images/G/02/tasc/sns/sns-cart-icon-1.png",
+          "sha256": "be39c1bb074e75ec5a9aaa311c397606d47efd9ebd2195b013a12adc56d00faf",
+          "width": 949
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-04.jpg",
+          "source_url": "https://m.media-amazon.com/images/G/01/gno/sprites/nav-sprite-global-2x-reorg-privacy._CB779528203_.png",
+          "final_url": "https://m.media-amazon.com/images/G/01/gno/sprites/nav-sprite-global-2x-reorg-privacy._CB779528203_.png",
+          "sha256": "e5c6988e90749e2665332700b45e2079f3cef4384ee9e80ec615d4dafe0b9655",
+          "width": 700
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-05.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/81DPZXpigmL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/81DPZXpigmL._AC_SL1500_.jpg",
+          "sha256": "b0b0abd79e588fd8671f1ae2682d1af727721082b632c1c71236d00983ba4cf5",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-06.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/81yuemQZYaL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/81yuemQZYaL._AC_SL1500_.jpg",
+          "sha256": "b01f7b8998dff4b8adf6820f7ad54437085309fbb07fc8498a50eb78988999b8",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-07.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/91Nde1z83PL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/91Nde1z83PL._AC_SL1500_.jpg",
+          "sha256": "29405624465d46e11f6ed10f0a490643bfef34d1767aa6ce10ad5cf3253018a1",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-08.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/818trOSGZaL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/818trOSGZaL._AC_SL1500_.jpg",
+          "sha256": "d84188041438634510d9f56c4c12bcb859976eea8854a6315b6d58de57ee2eaa",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-09.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71Y9V4mCUCL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71Y9V4mCUCL._AC_SL1500_.jpg",
+          "sha256": "c07b7229447212bbded2ce41083bb0a0a327fea348ee58d814b3fd093ceef79d",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-10.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71On0Z6XqrL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71On0Z6XqrL._AC_SL1500_.jpg",
+          "sha256": "9e2389a2894a96ade08d1a28c4e6aa104e8541cf9956ea81510d225ff2b64ec0",
+          "width": 532
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-11.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/81bx6NFIhRL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/81bx6NFIhRL._AC_SL1500_.jpg",
+          "sha256": "cd84d94dcc4bc787e05b7054fad6aae007665281d0093e90b89bfa771fee73c0",
+          "width": 1073
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-12.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71SkLEPcKxL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71SkLEPcKxL._AC_SL1500_.jpg",
+          "sha256": "b1dccb4270cc61ce7f356bd4e3ea78e116647b4606a8c3c9b1d7934a9a8861d3",
+          "width": 597
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-13.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71qO8qjGztL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71qO8qjGztL._AC_SL1500_.jpg",
+          "sha256": "56cf1fbeb495c0ed17640aeea7dc985ef31b9c854e4fa7e50ccda14939dd25c6",
+          "width": 603
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-14.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71UBzgbs4gL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71UBzgbs4gL._AC_SL1500_.jpg",
+          "sha256": "c2380b0f495780dfdfa8efe5703e9428ff0183b4b5111e8df510cb43a6596b04",
+          "width": 603
+        },
+        {
+          "file": "projects/B0C3WTYZ3G/assets/product-image-15.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71JW9-RT8fL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71JW9-RT8fL._AC_SL1500_.jpg",
+          "sha256": "c64640cbaf5c842533620298604f03c6840029f245e536a946820a2c701c8d54",
+          "width": 531
+        }
+      ],
+      "duplicates": [
+        "https://m.media-amazon.com/images/I/81fGRLBLTmL._AC_SY679_.jpg",
+        "https://m.media-amazon.com/images/I/81fGRLBLTmL._AC_SY741_.jpg",
+        "https://m.media-amazon.com/images/I/81fGRLBLTmL._AC_SY879_.jpg",
+        "https://m.media-amazon.com/images/I/51FmeT5N1JL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/81DPZXpigmL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/81DPZXpigmL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/81DPZXpigmL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/51CG4k01hnL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/81yuemQZYaL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/81yuemQZYaL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/81yuemQZYaL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/51ixgzVp6tL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/91Nde1z83PL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/91Nde1z83PL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/91Nde1z83PL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/51CKZWqHdUL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/818trOSGZaL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/818trOSGZaL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/818trOSGZaL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/41jfzH4vktL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/71Y9V4mCUCL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/71Y9V4mCUCL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71Y9V4mCUCL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/71On0Z6XqrL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71On0Z6XqrL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/71On0Z6XqrL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/81bx6NFIhRL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/81bx6NFIhRL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/81bx6NFIhRL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/81Iq+kZU63L._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81Iq+kZU63L._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/81Iq+kZU63L._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/81Iq+kZU63L._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71SkLEPcKxL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71SkLEPcKxL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/71SkLEPcKxL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/71qO8qjGztL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71qO8qjGztL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/71qO8qjGztL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/71UBzgbs4gL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/71UBzgbs4gL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71UBzgbs4gL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/71JW9-RT8fL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71JW9-RT8fL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/71JW9-RT8fL._AC_SX679_.jpg"
+      ],
+      "rejected": [
+        {
+          "url": "https://m.media-amazon.com/images/G/01/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB779528203_.png",
+          "reason": "Image too small: 350x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/31qKc+NoIML.jpg",
+          "reason": "Image too small: 650x45"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81fGRLBLTmL._AC_SY300_SX300_QL70_ML2_.jpg",
+          "reason": "Image too small: 215x300"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81fGRLBLTmL._AC_SY355_.jpg",
+          "reason": "Image too small: 254x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81fGRLBLTmL._AC_SY450_.jpg",
+          "reason": "Image too small: 322x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81fGRLBLTmL._AC_SY550_.jpg",
+          "reason": "Image too small: 394x550"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81fGRLBLTmL._AC_SY606_.jpg",
+          "reason": "Image too small: 434x606"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51uf6VonXlL.SX522_.jpg",
+          "reason": "Image too small: 522x294"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51-IuWeeC7L._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51FmeT5N1JL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51CG4k01hnL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51ixgzVp6tL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51CKZWqHdUL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41jfzH4vktL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51uf6VonXlL.SS125_PKplay-button-mb-image-grid-small_.jpg",
+          "reason": "Image too small: 125x125"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51t2SgGcBnL._AC_SF462,108.jpg",
+          "reason": "Image too small: 344x108"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/614wnCTA1hL._SS100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/gno/sprites/timeline_sprite_1x._CB485945973_.png",
+          "reason": "Image too small: 131x278"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/gno/sprites/timeline_sprite_2x._CB443581191_.png",
+          "reason": "Image too small: 262x556"
+        },
+        {
+          "url": "https://images-na.ssl-images-amazon.com/images/G/01/omaha/images/yoda/flyout_72dpi._V270255989_.png",
+          "reason": "Image too small: 267x179"
+        },
+        {
+          "url": "https://images-na.ssl-images-amazon.com/images/G/01/prime/piv/YourPrimePIV_fallback_CTA._V327346943_.jpg",
+          "reason": "Image too small: 440x330"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41OFHxcrljL.jpg",
+          "reason": "Image too small: 1300x90"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51-IuWeeC7L._AC_.jpg",
+          "reason": "Image too small: 359x500"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81DPZXpigmL._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81DPZXpigmL._AC_SY450_.jpg",
+          "reason": "Image too small: 450x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81DPZXpigmL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x425"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81DPZXpigmL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x466"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81yuemQZYaL._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81yuemQZYaL._AC_SY450_.jpg",
+          "reason": "Image too small: 450x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81yuemQZYaL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x425"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81yuemQZYaL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x466"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/91Nde1z83PL._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/91Nde1z83PL._AC_SY450_.jpg",
+          "reason": "Image too small: 450x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/91Nde1z83PL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x425"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/91Nde1z83PL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x466"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/818trOSGZaL._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/818trOSGZaL._AC_SY450_.jpg",
+          "reason": "Image too small: 450x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/818trOSGZaL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x425"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/818trOSGZaL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x466"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71Y9V4mCUCL._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71Y9V4mCUCL._AC_SY450_.jpg",
+          "reason": "Image too small: 450x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71Y9V4mCUCL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x425"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71Y9V4mCUCL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x466"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/books-detail-page-table-of-contents/blackback/ToC.png",
+          "reason": "Image too small: 40x52"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41Xtht526zL._AC_.jpg",
+          "reason": "Image too small: 176x490"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41Xtht526zL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71On0Z6XqrL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x1198"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71On0Z6XqrL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x1314"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71On0Z6XqrL._AC_SY355_.jpg",
+          "reason": "Image too small: 126x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71On0Z6XqrL._AC_SY450_.jpg",
+          "reason": "Image too small: 160x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/516aG2IRyPL._AC_.jpg",
+          "reason": "Image too small: 350x490"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/516aG2IRyPL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81bx6NFIhRL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x651"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81bx6NFIhRL._AC_SY450_.jpg",
+          "reason": "Image too small: 322x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81bx6NFIhRL._AC_SY355_.jpg",
+          "reason": "Image too small: 254x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81bx6NFIhRL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x594"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51E7ZoMtnZL._AC_.jpg",
+          "reason": "Image too small: 351x490"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/51E7ZoMtnZL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81Iq+kZU63L._AC_SX466_.jpg",
+          "reason": "Image too small: 466x652"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81Iq+kZU63L._AC_SX425_.jpg",
+          "reason": "Image too small: 425x595"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81Iq+kZU63L._AC_SY450_.jpg",
+          "reason": "Image too small: 322x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/81Iq+kZU63L._AC_SY355_.jpg",
+          "reason": "Image too small: 254x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/416Zgu3OhOL._AC_.jpg",
+          "reason": "Image too small: 198x489"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/416Zgu3OhOL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71SkLEPcKxL._AC_SY450_.jpg",
+          "reason": "Image too small: 179x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71SkLEPcKxL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x1170"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71SkLEPcKxL._AC_SY355_.jpg",
+          "reason": "Image too small: 141x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71SkLEPcKxL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x1067"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41Jtytsqc7L._AC_.jpg",
+          "reason": "Image too small: 198x490"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41Jtytsqc7L._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71qO8qjGztL._AC_SY355_.jpg",
+          "reason": "Image too small: 143x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71qO8qjGztL._AC_SY450_.jpg",
+          "reason": "Image too small: 181x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71qO8qjGztL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x1159"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71qO8qjGztL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x1057"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41HfmjNgmhL._AC_.jpg",
+          "reason": "Image too small: 199x490"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41HfmjNgmhL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71UBzgbs4gL._AC_SY450_.jpg",
+          "reason": "Image too small: 181x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71UBzgbs4gL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x1160"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71UBzgbs4gL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x1058"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71UBzgbs4gL._AC_SY355_.jpg",
+          "reason": "Image too small: 143x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41G3z-8+cwL._AC_.jpg",
+          "reason": "Image too small: 176x490"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41G3z-8+cwL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71JW9-RT8fL._AC_SY450_.jpg",
+          "reason": "Image too small: 159x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71JW9-RT8fL._AC_SY355_.jpg",
+          "reason": "Image too small: 126x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71JW9-RT8fL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x1200"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71JW9-RT8fL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x1316"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/img11/apparel/UX/DP/icon_zoom._CB485946671_.png",
+          "reason": "Image too small: 13x13"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/shopbylook/shoppable-images/close_x_white._CB404688921_.png",
+          "reason": "Image too small: 20x20"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/javascripts/lib/popover/images/light/sprite-vertical-popover-arrow._CB485933082_.png",
+          "reason": "Image too small: 800x77"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/HomeCustomProduct/imageBlock-360-thumbnail-icon-small._CB612115888_.png",
+          "reason": "Image too small: 125x125"
+        }
+      ],
+      "configured_urls": 150,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 15,
+      "videos": {
+        "saved": [
+          {
+            "file": "projects/B0C3WTYZ3G/assets/product-video-01.mp4",
+            "source_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/0542fc11-9c99-4104-8bb5-5354cd1b5fb8/default.jobtemplate.mp4.480.mp4",
+            "sha256": "b93de6e51ccab5525d4849c4fb9c36c2e75f1c5faac8dbd2eeed7aa3af69b97b",
+            "bytes": 19955701
+          }
+        ],
+        "duplicates": [],
+        "rejected": []
+      }
+    },
+    {
+      "asin": "B0D78MPPY2",
+      "saved": [
+        {
+          "file": "projects/B0D78MPPY2/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71FX+ZDdJZL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71FX+ZDdJZL._AC_SL1500_.jpg",
+          "sha256": "6e0f77d4ca4df511546ca4c1e9c6b180d21df8663debe50f68911c40413b8948",
+          "width": 1500
+        }
+      ],
+      "duplicates": [],
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": []
+      }
+    },
+    {
+      "asin": "B09NQGR39K",
+      "saved": [
+        {
+          "file": "projects/B09NQGR39K/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/614wnCTA1hL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/614wnCTA1hL._AC_SL1500_.jpg",
+          "sha256": "36a2e2a23cf5160d0da4745dc3554b03e6a458d7e139e26e4cc8a04932bb8124",
+          "width": 970
+        }
+      ],
+      "duplicates": [],
+      "rejected": [],
+      "configured_urls": 1,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 1,
+      "videos": {
+        "saved": [],
+        "duplicates": [],
+        "rejected": []
+      }
+    },
+    {
+      "asin": "B0D37DCKXD",
+      "saved": [
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-01.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/711ZBd589EL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/711ZBd589EL._AC_SL1500_.jpg",
+          "sha256": "6dd9222cb2230aadc6dad94cb0c3fdc8983bbdabb0e7c45f89e65af5d63da270",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-02.jpg",
+          "source_url": "https://m.media-amazon.com/images/G/01/marketing/prime/2022PrimeBrand/Logos/Prime_Logo_RGB_Prime_Blue_MASTER._CB542735979_.png",
+          "final_url": "https://m.media-amazon.com/images/G/01/marketing/prime/2022PrimeBrand/Logos/Prime_Logo_RGB_Prime_Blue_MASTER._CB542735979_.png",
+          "sha256": "0d319bf7425072bad431fd891c02ec8c9f954aa1a9a2e0a230a9049c3ed38105",
+          "width": 4454
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-03.jpg",
+          "source_url": "https://m.media-amazon.com/images/G/02/tasc/sns/sns-cart-icon-1.png",
+          "final_url": "https://m.media-amazon.com/images/G/02/tasc/sns/sns-cart-icon-1.png",
+          "sha256": "be39c1bb074e75ec5a9aaa311c397606d47efd9ebd2195b013a12adc56d00faf",
+          "width": 949
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-04.jpg",
+          "source_url": "https://m.media-amazon.com/images/G/01/gno/sprites/nav-sprite-global-2x-reorg-privacy._CB779528203_.png",
+          "final_url": "https://m.media-amazon.com/images/G/01/gno/sprites/nav-sprite-global-2x-reorg-privacy._CB779528203_.png",
+          "sha256": "e5c6988e90749e2665332700b45e2079f3cef4384ee9e80ec615d4dafe0b9655",
+          "width": 700
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-05.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71PizDax4jL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71PizDax4jL._AC_SL1500_.jpg",
+          "sha256": "b82e0176a9aaf5341e9d16b29ab850ce1eb93ff52a9159000fd89ace4f4dcc8f",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-06.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/61OCc+QSCrL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/61OCc+QSCrL._AC_SL1500_.jpg",
+          "sha256": "92613c3574ce71bc0bc39f594856fb845fabd7471adcfee2ed8d69aee0b68182",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-07.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71RenDsvEZL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71RenDsvEZL._AC_SL1500_.jpg",
+          "sha256": "21e02ccb35f4163c3a18ab419b55d174dc379ebe8f008fadd50e43c5ede98f63",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-08.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71-2NMgcT7L._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71-2NMgcT7L._AC_SL1500_.jpg",
+          "sha256": "e47a70845a273c47b2b33b5553b32e6079de653ae43501b0cc40ed763d3966b2",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-09.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/71KdLRzv55L._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/71KdLRzv55L._AC_SL1500_.jpg",
+          "sha256": "cd69d27fb41d5b6d8b91a6e9d0a2100f60f8592446d8fe4cde5df7c4f05a6429",
+          "width": 1500
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-10.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/61k9UoB1zyL._AC_SL1500_.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/61k9UoB1zyL._AC_SL1500_.jpg",
+          "sha256": "d3ad752d568f015b88d5ca75c4cda4bf8ef05c32c2da21a542f2c519599a90a3",
+          "width": 1498
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-11.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/419gRrbAMlL.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/419gRrbAMlL.jpg",
+          "sha256": "2e7b0e335877b17e629008b3a421533710aaf1284e5ebec5a5c1f87e2ce50de2",
+          "width": 500
+        },
+        {
+          "file": "projects/B0D37DCKXD/assets/product-image-12.jpg",
+          "source_url": "https://m.media-amazon.com/images/I/41Sr93weKRL.jpg",
+          "final_url": "https://m.media-amazon.com/images/I/41Sr93weKRL.jpg",
+          "sha256": "62b07cc14aef8ae612988f4dbc25973ec202b387c181c6a7fcf809d295be31fe",
+          "width": 500
+        }
+      ],
+      "duplicates": [
+        "https://m.media-amazon.com/images/I/711ZBd589EL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/711ZBd589EL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/711ZBd589EL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/91c8Qr85FkL.SX522_.jpg",
+        "https://m.media-amazon.com/images/I/417Pd-AeP6L._AC_.jpg",
+        "https://m.media-amazon.com/images/I/417JZ2smLfL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/71PizDax4jL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/71PizDax4jL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71PizDax4jL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/41RgDilobEL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/61OCc+QSCrL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/61OCc+QSCrL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/61OCc+QSCrL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/41PW+tQ+OUL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/71RenDsvEZL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/71RenDsvEZL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71RenDsvEZL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/41ilCmV6BkL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/71-2NMgcT7L._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/71-2NMgcT7L._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71-2NMgcT7L._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/41ebxBDlx6L._AC_.jpg",
+        "https://m.media-amazon.com/images/I/71KdLRzv55L._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/71KdLRzv55L._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/71KdLRzv55L._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/41VoBOZ0NxL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/61k9UoB1zyL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/61k9UoB1zyL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/61k9UoB1zyL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/417Pd-AeP6L.jpg",
+        "https://m.media-amazon.com/images/I/419gRrbAMlL._AC_.jpg",
+        "https://m.media-amazon.com/images/I/71Q3AYf3SCL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71Q3AYf3SCL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/71Q3AYf3SCL._AC_SX522_.jpg",
+        "https://m.media-amazon.com/images/I/71Q3AYf3SCL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/715YzGZbqVL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/715YzGZbqVL._AC_SX679_.jpg",
+        "https://m.media-amazon.com/images/I/715YzGZbqVL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/715YzGZbqVL._AC_SX522_.jpg"
+      ],
+      "rejected": [
+        {
+          "url": "https://m.media-amazon.com/images/G/01/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB779528203_.png",
+          "reason": "Image too small: 350x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/31hHdE7EhNL.jpg",
+          "reason": "Image too small: 650x45"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/711ZBd589EL._AC_SY300_SX300_QL70_ML2_.jpg",
+          "reason": "Image too small: 300x299"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/711ZBd589EL._AC_SY355_.jpg",
+          "reason": "Image too small: 356x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/711ZBd589EL._AC_SY450_.jpg",
+          "reason": "Image too small: 451x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/711ZBd589EL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x424"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/711ZBd589EL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x465"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/417Pd-AeP6L._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/417JZ2smLfL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41RgDilobEL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41PW+tQ+OUL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41ilCmV6BkL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41ebxBDlx6L._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/91c8Qr85FkL.SS125_PKplay-button-mb-image-grid-small_.jpg",
+          "reason": "Image too small: 125x125"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/417Pd-AeP6L._SS64_.jpg",
+          "reason": "Image too small: 64x64"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/419gRrbAMlL._SS64_.jpg",
+          "reason": "Image too small: 64x64"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41Sr93weKRL._SS64_.jpg",
+          "reason": "Image too small: 64x64"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/614wnCTA1hL._SS100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/gno/sprites/timeline_sprite_1x._CB485945973_.png",
+          "reason": "Image too small: 131x278"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/gno/sprites/timeline_sprite_2x._CB443581191_.png",
+          "reason": "Image too small: 262x556"
+        },
+        {
+          "url": "https://images-na.ssl-images-amazon.com/images/G/01/omaha/images/yoda/flyout_72dpi._V270255989_.png",
+          "reason": "Image too small: 267x179"
+        },
+        {
+          "url": "https://images-na.ssl-images-amazon.com/images/G/01/prime/piv/YourPrimePIV_fallback_CTA._V327346943_.jpg",
+          "reason": "Image too small: 440x330"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/410iQlPTzoL.jpg",
+          "reason": "Image too small: 1300x90"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71PizDax4jL._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71PizDax4jL._AC_SY450_.jpg",
+          "reason": "Image too small: 450x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71PizDax4jL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x425"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71PizDax4jL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x466"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/61OCc+QSCrL._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/61OCc+QSCrL._AC_SY450_.jpg",
+          "reason": "Image too small: 450x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/61OCc+QSCrL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x425"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/61OCc+QSCrL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x466"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71RenDsvEZL._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71RenDsvEZL._AC_SY450_.jpg",
+          "reason": "Image too small: 450x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71RenDsvEZL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x425"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71RenDsvEZL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x466"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71-2NMgcT7L._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71-2NMgcT7L._AC_SY450_.jpg",
+          "reason": "Image too small: 450x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71-2NMgcT7L._AC_SX425_.jpg",
+          "reason": "Image too small: 425x425"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71-2NMgcT7L._AC_SX466_.jpg",
+          "reason": "Image too small: 466x466"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71KdLRzv55L._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71KdLRzv55L._AC_SY450_.jpg",
+          "reason": "Image too small: 450x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71KdLRzv55L._AC_SX425_.jpg",
+          "reason": "Image too small: 425x425"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71KdLRzv55L._AC_SX466_.jpg",
+          "reason": "Image too small: 466x466"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41VoBOZ0NxL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/61k9UoB1zyL._AC_SY355_.jpg",
+          "reason": "Image too small: 355x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/61k9UoB1zyL._AC_SY450_.jpg",
+          "reason": "Image too small: 449x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/61k9UoB1zyL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x426"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/61k9UoB1zyL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x467"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/books-detail-page-table-of-contents/blackback/ToC.png",
+          "reason": "Image too small: 40x52"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/419gRrbAMlL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71Q3AYf3SCL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x484"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71Q3AYf3SCL._AC_SY450_.jpg",
+          "reason": "Image too small: 434x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71Q3AYf3SCL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x441"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/71Q3AYf3SCL._AC_SY355_.jpg",
+          "reason": "Image too small: 342x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41Sr93weKRL._AC_.jpg",
+          "reason": "Image too small: 460x500"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/41Sr93weKRL._AC_US100_.jpg",
+          "reason": "Image too small: 100x100"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/715YzGZbqVL._AC_SY450_.jpg",
+          "reason": "Image too small: 411x450"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/715YzGZbqVL._AC_SX466_.jpg",
+          "reason": "Image too small: 466x510"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/715YzGZbqVL._AC_SX425_.jpg",
+          "reason": "Image too small: 425x465"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/I/715YzGZbqVL._AC_SY355_.jpg",
+          "reason": "Image too small: 324x355"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/img11/apparel/UX/DP/icon_zoom._CB485946671_.png",
+          "reason": "Image too small: 13x13"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/shopbylook/shoppable-images/close_x_white._CB404688921_.png",
+          "reason": "Image too small: 20x20"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/javascripts/lib/popover/images/light/sprite-vertical-popover-arrow._CB485933082_.png",
+          "reason": "Image too small: 800x77"
+        },
+        {
+          "url": "https://m.media-amazon.com/images/G/01/HomeCustomProduct/imageBlock-360-thumbnail-icon-small._CB612115888_.png",
+          "reason": "Image too small: 125x125"
+        }
+      ],
+      "configured_urls": 115,
+      "amazon_product_pages_inspected": 1,
+      "existing_valid_images": 12,
+      "videos": {
+        "saved": [
+          {
+            "file": "projects/B0D37DCKXD/assets/product-video-01.mp4",
+            "source_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/c773cb25-3577-4505-b90b-b27a57a857c6/default.jobtemplate.mp4.480.mp4",
+            "sha256": "2975493c2823ed5146f27e9e80d1201151f6f71b14034429a0151465be8abf51",
+            "bytes": 9424591
+          }
+        ],
+        "duplicates": [],
+        "rejected": []
+      }
+    }
+  ],
+  "missing_assets": []
+}
