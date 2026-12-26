@@ -12,7 +12,16 @@ features:
   - "Stay-open lid lock"
   - "Raised removable inner bucket with handles"
 image_urls:
-  - "https://m.media-amazon.com/images/I/61LTHsucVcL._SL1500_.jpg"
+  url: "https://m.media-amazon.com/images/I/61LTHsucVcL._SL1500_.jpg"
+  fallback_urls:
+    - "https://m.media-amazon.com/images/I/814Yswc7DTL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/81G+70GvcQL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/81ycDCYfy3L._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/81rifjn3c6L._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/81zS2wWkjqL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/81-NajxWspL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/81eKpAcGKzL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/81drgVxbW4L._SL1500_.jpg"
 primary_image: "https://m.media-amazon.com/images/I/61LTHsucVcL._SL1500_.jpg"
 research_source: "Amazon US listing via Firecrawl Alexandria"
 research_date: "2026-12-27"
