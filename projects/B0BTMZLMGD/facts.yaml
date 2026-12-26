@@ -14,7 +14,14 @@ features:
   - "Stay-open lid lock"
   - "Built-in odor-filter holder"
 image_urls:
-  - "https://m.media-amazon.com/images/I/611XBTjnUgL._SL1500_.jpg"
+  url: "https://m.media-amazon.com/images/I/611XBTjnUgL._SL1500_.jpg"
+  fallback_urls:
+    - "https://m.media-amazon.com/images/I/61ZAobwggrL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/612VlM78y6L._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/61hFjdpz5JL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/61OtlKp+M5L._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/61CIRfJcB7L._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/71ujjlrNncL._SL1500_.jpg"
 primary_image: "https://m.media-amazon.com/images/I/611XBTjnUgL._SL1500_.jpg"
 research_source: "Amazon US listing via Firecrawl Alexandria"
 research_date: "2026-12-27"
