@@ -12,7 +12,14 @@ features:
   - "Dimensions 16 x 14 x 25 inches"
   - "Silver finish"
 image_urls:
-  - "https://m.media-amazon.com/images/I/51W0akpwrGL._SL1500_.jpg"
+  url: "https://m.media-amazon.com/images/I/51W0akpwrGL._SL1500_.jpg"
+  fallback_urls:
+    - "https://m.media-amazon.com/images/I/71PKwYmu1qL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/71sOSJGHaNL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/71wowsg5xpL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/713MwXpssxL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/71AMia1OkWL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/716cYrZtkcL._SL1500_.jpg"
 primary_image: "https://m.media-amazon.com/images/I/51W0akpwrGL._SL1500_.jpg"
 research_source: "Amazon US listing via Firecrawl Alexandria"
 research_date: "2026-12-27"
