@@ -1,15 +1,70 @@
-project: Stainless-Steel-Trash-Cans
-mode: all
+title: "Stainless Steel Trash Cans: Six Kitchen Bin Options Compared"
+category: "Stainless steel kitchen trash cans"
+audience: "Shoppers comparing kitchen trash cans by capacity, compartments, finish, lid mechanism and removable liner."
+keywords:
+  - stainless steel trash can
+  - kitchen trash can
+  - 13 gallon trash can
+  - 50 liter trash can
+  - dual compartment trash can
+  - soft close trash can
+  - step pedal trash can
 products:
-  - asin: "B07B8GX69W"
-    name: "SONGMICS Trash Can"
-  - asin: "B07PBV75T2"
-    name: "Amazon Basics MEDIUM Trash Can"
-  - asin: "B09J9YZZ2N"
-    name: "EKO Madison 13.2 Gal Kitchen Step Trash Can"
-  - asin: "B0DHZS8NQ3"
-    name: "PayLessHere 13G Trash Can with Lid"
-  - asin: "B0DHZN3PHM"
-    name: "BestMassage Stainless Steel Trash Can"
-  - asin: "B0BTMZLMGD"
-    name: "SIMPLI-MAGIC 50 Liter Trash Can"
+  - id: B07B8GX69W
+    label: "SONGMICS Trash Can"
+    brand: "SONGMICS"
+    product_url: "https://www.amazon.com/dp/B07B8GX69W"
+    affiliate_url: "https://link.amazon/B0epH3WEo"
+    capacity: "2 x 8 gallons (16 gallons total)"
+    image_urls:
+      - "https://m.media-amazon.com/images/I/71oZdNN4u-L._AC_SL1500_.jpg"
+  - id: B07PBV75T2
+    label: "Amazon Basics MEDIUM Trash Can"
+    brand: "Amazon Basics"
+    product_url: "https://www.amazon.com/dp/B07PBV75T2"
+    affiliate_url: "https://link.amazon/B09adwjiD"
+    capacity: "7.9 gallons (30L)"
+    image_urls:
+      - "https://m.media-amazon.com/images/I/41PweaM3+nL._SL1000_.jpg"
+  - id: B09J9YZZ2N
+    label: "EKO Madison 13.2 Gal Kitchen Step Trash Can"
+    brand: "EKO"
+    product_url: "https://www.amazon.com/dp/B09J9YZZ2N"
+    affiliate_url: "https://link.amazon/B05ravSjm"
+    capacity: "13.2 gallons (50L)"
+    image_urls:
+      - "https://m.media-amazon.com/images/I/61LTHsucVcL._SL1500_.jpg"
+  - id: B0DHZS8NQ3
+    label: "PayLessHere 13G Trash Can with Lid"
+    brand: "PayLessHere"
+    product_url: "https://www.amazon.com/dp/B0DHZS8NQ3"
+    affiliate_url: "https://link.amazon/B09PkfjoH"
+    capacity: "13 gallons"
+    image_urls:
+      - "https://m.media-amazon.com/images/I/51mHOhm6-QL._SL1500_.jpg"
+  - id: B0DHZN3PHM
+    label: "BestMassage Stainless Steel Trash Can"
+    brand: "BestMassage"
+    product_url: "https://www.amazon.com/dp/B0DHZN3PHM"
+    affiliate_url: "https://link.amazon/B0dYp6Qww"
+    capacity: "13 gallons (50L)"
+    image_urls:
+      - "https://m.media-amazon.com/images/I/51W0akpwrGL._SL1500_.jpg"
+  - id: B0BTMZLMGD
+    label: "SIMPLI-MAGIC 50 Liter Trash Can"
+    brand: "Simpli-Magic"
+    product_url: "https://www.amazon.com/dp/B0BTMZLMGD"
+    affiliate_url: "https://link.amazon/B07bDlzr8"
+    capacity: "13.2 gallons (50L)"
+    image_urls:
+      - "https://m.media-amazon.com/images/I/611XBTjnUgL._SL1500_.jpg"
+order: ascending
+criteria: "Compare capacity and compartment configuration first, then material/finish, pedal, lid mechanism and removable liner. Preserve user-supplied order; this is not a ranking."
+notes: |
+  User supplied all six ASINs and affiliate URLs; preserve affiliate URLs exactly.
+  Product details and image URLs retrieved from Amazon US through Firecrawl Alexandria on 2026-12-27.
+  SONGMICS has two separate 8-gallon compartments, not one single 16-gallon bin.
+  Amazon Basics MEDIUM is 7.9 gallons (30L), not 13.2 gallons.
+  SIMPLI-MAGIC odor-filter cartridge is sold separately; trash bags sold separately.
+  Product claims are listing claims, not hands-on testing. Do not invent performance claims.
+  Prices, ratings, review counts and availability are volatile; omit from evergreen narration.
