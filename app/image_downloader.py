@@ -126,14 +126,28 @@ def load_yaml(path: Path) -> dict:
 
 
 def urls_from(value) -> list[str]:
+    """Accept a URL/list or {url, fallback_urls}; preserve primary-first order."""
     if value is None:
         return []
-    if isinstance(value, (str, dict)):
-        value = [value]
-    if not isinstance(value, list):
-        raise ValueError("image_urls must be a URL or list of URLs")
+    if isinstance(value, str):
+        values = [value]
+    elif isinstance(value, dict):
+        values = []
+        primary = value.get("url")
+        if isinstance(primary, str):
+            values.append(primary)
+        for key in ("fallback_urls", "urls", "fallbacks"):
+            extra = value.get(key)
+            if isinstance(extra, str):
+                values.append(extra)
+            elif isinstance(extra, list):
+                values.extend(extra)
+    elif isinstance(value, list):
+        values = value
+    else:
+        raise ValueError("image_urls must be a URL, list, or mapping with url/fallback_urls")
     out = []
-    for item in value:
+    for item in values:
         url = item.get("url") if isinstance(item, dict) else item
         if isinstance(url, str) and url.strip():
             out.append(url.strip())
@@ -196,9 +210,9 @@ def download_asin(asin: str, urls: list[str]) -> dict:
     assets = PROJECTS / asin / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     exact, perceptual = existing_hashes(assets)
-    report = {"asin": asin, "saved": [], "duplicates": [], "rejected": []}
+    report = {"asin": asin, "saved": [], "duplicates": [], "rejected": [], "attempted": []}
     sequence = 1
-    for url in urls:
+    for index, url in enumerate(urls):
         try:
             data, final_url = fetch_bytes(url)
             sha, phash, jpeg, width = inspect_image(data)
@@ -221,7 +235,10 @@ def download_asin(asin: str, urls: list[str]) -> dict:
             time.sleep(0.1)
         except (requests.RequestException, ValueError, OSError, UnidentifiedImageError) as exc:
             report["rejected"].append({"url": url, "reason": str(exc)})
-            log.warning("Rejected %s: %s", url, exc)
+            log.warning("Rejected image candidate %s for %s (%s/%s); trying fallback candidates: %s",
+                        asin, index + 1, len(urls), url, exc)
+    report["attempted"] = len(urls)
+    report["fallbacks_used"] = bool(report["saved"] and report["rejected"])
     return report
 
 
@@ -256,6 +273,8 @@ def main() -> int:
                     "url": page_url,
                     "reason": f"Amazon page inspection failed: {exc}",
                 })
+                log.warning("Amazon page fallback failed for %s (%s); configured gallery candidates remain available: %s",
+                            asin, page_url, exc)
 
         if image_urls:
             item = download_asin(asin, image_urls)
@@ -264,7 +283,8 @@ def main() -> int:
             exact, _ = existing_hashes(assets)
             item = {
                 "asin": asin, "configured_urls": 0, "saved": [],
-                "duplicates": [], "rejected": [],
+                "duplicates": [], "rejected": [], "attempted": 0,
+                "fallbacks_used": False,
                 "existing_valid_images": len(exact),
             }
 
@@ -277,10 +297,13 @@ def main() -> int:
         if not exact:
             report["missing_assets"].append(asin)
             log.error(
-                "No valid images remain for %s after processing %s configured URLs "
+                "No valid images remain for %s after trying %s candidates "
                 "(%s rejected, %s duplicates).",
                 asin, len(image_urls), len(item["rejected"]), len(item["duplicates"]),
             )
+        elif item.get("fallbacks_used"):
+            log.info("Image fallback succeeded for %s: %s valid images retained after %s rejected candidates.",
+                     asin, len(exact), len(item["rejected"]))
         elif not image_urls:
             log.info("No image_urls configured for %s; keeping %s existing valid images", asin, len(exact))
 
