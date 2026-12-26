@@ -11,7 +11,14 @@ features:
   - "Foot pedal / hands-free operation"
   - "Soft-close lid"
 image_urls:
-  - "https://m.media-amazon.com/images/I/51mHOhm6-QL._SL1500_.jpg"
+  url: "https://m.media-amazon.com/images/I/51mHOhm6-QL._SL1500_.jpg"
+  fallback_urls:
+    - "https://m.media-amazon.com/images/I/71Xklskl20L._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/71F3VLu+GyL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/71MmwSUCvFL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/612QBFS6-+L._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/717HBpsMDcL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/611-8r8z7pL._SL1500_.jpg"
 primary_image: "https://m.media-amazon.com/images/I/51mHOhm6-QL._SL1500_.jpg"
 research_source: "Amazon US listing via Firecrawl Alexandria"
 research_date: "2026-12-27"
