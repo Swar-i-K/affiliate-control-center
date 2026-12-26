@@ -1,0 +1,15 @@
+project: Stainless-Steel-Trash-Cans
+mode: all
+products:
+  - asin: "B07B8GX69W"
+    name: "SONGMICS Trash Can"
+  - asin: "B07PBV75T2"
+    name: "Amazon Basics MEDIUM Trash Can"
+  - asin: "B09J9YZZ2N"
+    name: "EKO Madison 13.2 Gal Kitchen Step Trash Can"
+  - asin: "B0DHZS8NQ3"
+    name: "PayLessHere 13G Trash Can with Lid"
+  - asin: "B0DHZN3PHM"
+    name: "BestMassage Stainless Steel Trash Can"
+  - asin: "B0BTMZLMGD"
+    name: "SIMPLI-MAGIC 50 Liter Trash Can"
