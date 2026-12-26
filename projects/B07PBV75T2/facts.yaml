@@ -13,7 +13,13 @@ features:
   - "Stay-open lid"
   - "Dimensions 11.8 x 13.8 x 25 inches"
 image_urls:
-  - "https://m.media-amazon.com/images/I/41PweaM3+nL._SL1000_.jpg"
+  url: "https://m.media-amazon.com/images/I/41PweaM3+nL._SL1000_.jpg"
+  fallback_urls:
+    - "https://m.media-amazon.com/images/I/91ocLvtk5iL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/6142REV6ucL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/719akGKCFZL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/71ILeL6yAEL._SL1500_.jpg"
+    - "https://m.media-amazon.com/images/I/51c8Y++y8XL._SL1000_.jpg"
 primary_image: "https://m.media-amazon.com/images/I/41PweaM3+nL._SL1000_.jpg"
 research_source: "Amazon US listing via Firecrawl Alexandria"
 research_date: "2026-12-27"
